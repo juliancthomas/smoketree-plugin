@@ -99,6 +99,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	}
 	
 	.stsrc-footer-list a {
+		display: inline-block;
+		min-height: 24px;
+		padding: 0.25rem 0;
 		color: inherit;
 		text-decoration: none;
 		transition: opacity 0.2s ease;

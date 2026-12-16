@@ -32,24 +32,58 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="stsrc-about__text">
 					<?php echo wp_kses_post( $text ); ?>
 				</div>
+				<?php if ( $image ) : ?>
 				<div class="stsrc-about__image-col">
 					<?php
-					$webp_url = str_replace(
-						'/wp-content/uploads/',
-						'/wp-content/uploads-webpc/uploads/',
-						$image
-					) . '.webp';
-					?>
-					<picture>
-						<source srcset="<?php echo esc_url( $webp_url ); ?>" type="image/webp">
+					$image_id    = attachment_url_to_postid( $image );
+					$image_sizes = '(min-width: 640px) min(50vw, 32rem), 100vw';
+
+					if ( $image_id ) :
+						// Build a WebP srcset from the converted copies that exist on disk
+						// (WebP Converter for Media writes them to uploads-webpc/).
+						$uploads     = wp_get_upload_dir();
+						$webp_srcset = array();
+						foreach ( explode( ',', (string) wp_get_attachment_image_srcset( $image_id, 'large' ) ) as $candidate ) {
+							$parts = preg_split( '/\s+/', trim( $candidate ) );
+							if ( empty( $parts[0] ) || 0 !== strpos( $parts[0], $uploads['baseurl'] ) ) {
+								continue;
+							}
+							$relative  = substr( $parts[0], strlen( $uploads['baseurl'] ) );
+							$webp_path = WP_CONTENT_DIR . '/uploads-webpc/uploads' . $relative . '.webp';
+							if ( file_exists( $webp_path ) ) {
+								$webp_srcset[] = content_url( '/uploads-webpc/uploads' . $relative . '.webp' ) . ' ' . ( $parts[1] ?? '' );
+							}
+						}
+						$image_alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+						?>
+						<picture>
+							<?php if ( $webp_srcset ) : ?>
+								<source type="image/webp" srcset="<?php echo esc_attr( implode( ', ', $webp_srcset ) ); ?>" sizes="<?php echo esc_attr( $image_sizes ); ?>">
+							<?php endif; ?>
+							<?php
+							echo wp_get_attachment_image(
+								$image_id,
+								'large',
+								false,
+								array(
+									'class'   => 'stsrc-about__image',
+									'sizes'   => $image_sizes,
+									'loading' => 'lazy',
+									'alt'     => $image_alt ? $image_alt : 'Smoketree Swim and Recreation Club',
+								)
+							);
+							?>
+						</picture>
+					<?php else : ?>
 						<img
 							loading="lazy"
 							src="<?php echo esc_url( $image ); ?>"
-							alt="About Us"
+							alt="Smoketree Swim and Recreation Club"
 							class="stsrc-about__image"
 						>
-					</picture>
+					<?php endif; ?>
 				</div>
+				<?php endif; ?>
 			</div>
 			<?php $row_index++; ?>
 		<?php endwhile; ?>

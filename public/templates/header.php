@@ -14,10 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Start session if not already started
-if ( session_status() === PHP_SESSION_NONE ) {
-	session_start();
-}
+// Logo intrinsic dimensions, so the browser reserves space before it loads.
+$stsrc_logo_size = @getimagesize( get_template_directory() . '/logo.webp' );
 
 // Announcement banner
 $stsrc_banner_active = false;
@@ -401,7 +399,7 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 	<div class="stsrc-header-container">
 		<!-- Logo -->
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="stsrc-logo-link">
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/logo.webp' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="stsrc-logo">
+			<img src="<?php echo esc_url( get_template_directory_uri() . '/logo.webp' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="stsrc-logo"<?php if ( $stsrc_logo_size ) : ?> width="<?php echo (int) $stsrc_logo_size[0]; ?>" height="<?php echo (int) $stsrc_logo_size[1]; ?>"<?php endif; ?>>
 		</a>
 		
 		<!-- Mobile Menu Toggle -->

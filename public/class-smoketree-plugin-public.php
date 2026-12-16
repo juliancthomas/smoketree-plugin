@@ -244,7 +244,7 @@ class Smoketree_Plugin_Public {
 				plugin_dir_url( __FILE__ ) . 'js/smoketree-plugin-public.js',
 				array( 'jquery' ),
 				$this->version,
-				false
+				true
 			);
 
 			if ( $this->is_member_portal_page() ) {

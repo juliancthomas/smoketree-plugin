@@ -58,7 +58,7 @@ $sponsors = new WP_Query( [
 if ( is_user_logged_in() ) {
 	$hero_next_color = $events->have_posts() ? '#ffffff' : '#48758f';
 } else {
-	$hero_next_color = '#5d99bb';
+	$hero_next_color = '#3f7b9d';
 }
 
 function stsrc_wave_divider( $bg_color, $fill_color, $variant = 1 ) {
@@ -99,7 +99,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 	<?php else : ?>
 
 		<?php require $partials_dir . 'membership-plans.php'; ?>
-		<?php stsrc_wave_divider( '#5d99bb', '#48758f', 2 ); ?>
+		<?php stsrc_wave_divider( '#3f7b9d', '#48758f', 2 ); ?>
 
 		<?php require $partials_dir . 'about-us.php'; ?>
 		<?php stsrc_wave_divider( '#48758f', '#345365', 3 ); ?>
