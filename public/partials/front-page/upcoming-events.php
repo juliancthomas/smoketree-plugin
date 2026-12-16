@@ -42,13 +42,17 @@ if ( ! $events->have_posts() ) {
 										$start_raw = get_field( 'start_date', false, false );
 										$end_raw   = get_field( 'end_date', false, false );
 										$start     = new DateTime( $start_raw );
-										$end       = new DateTime( $end_raw );
 
-										echo esc_html(
-											$start->format( 'Y-m-d' ) === $end->format( 'Y-m-d' )
+										if ( empty( $end_raw ) ) {
+											$date_text = $start->format( 'F j, Y' ) . ' • ' . $start->format( 'g:i A' );
+										} else {
+											$end       = new DateTime( $end_raw );
+											$date_text = $start->format( 'Y-m-d' ) === $end->format( 'Y-m-d' )
 												? $start->format( 'F j, Y' ) . ' • ' . $start->format( 'g:i A' ) . ' - ' . $end->format( 'g:i A' )
-												: $start->format( 'F j, Y g:i A' ) . ' - ' . $end->format( 'F j, Y g:i A' )
-										);
+												: $start->format( 'F j, Y g:i A' ) . ' - ' . $end->format( 'F j, Y g:i A' );
+										}
+
+										echo esc_html( $date_text );
 									?>
 									</td>
 								</tr>

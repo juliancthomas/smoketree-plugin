@@ -30,18 +30,50 @@ $hero_url = is_user_logged_in()
 	: home_url( '/register' );
 $hero_cta_label = is_user_logged_in() ? 'My Account' : 'Join Now';
 
+// Upcoming = ends today or later. End date is optional in ACF, so events
+// without one count as upcoming until their start date has passed.
+$today  = current_time( 'Y-m-d' );
 $events = new WP_Query( [
 	'post_type'      => 'event',
-	'meta_key'       => 'end_date',
-	'orderby'        => 'meta_value',
-	'order'          => 'ASC',
 	'posts_per_page' => 6,
-	'meta_query'     => [ [
-		'key'     => 'end_date',
-		'value'   => current_time( 'Y-m-d' ),
-		'compare' => '>=',
-		'type'    => 'DATE',
-	] ],
+	'orderby'        => [ 'start_clause' => 'ASC' ],
+	'meta_query'     => [
+		'relation'     => 'AND',
+		'start_clause' => [
+			'key'     => 'start_date',
+			'compare' => 'EXISTS',
+		],
+		[
+			'relation' => 'OR',
+			[
+				'key'     => 'end_date',
+				'value'   => $today,
+				'compare' => '>=',
+				'type'    => 'DATE',
+			],
+			[
+				'relation' => 'AND',
+				[
+					'key'     => 'start_date',
+					'value'   => $today,
+					'compare' => '>=',
+					'type'    => 'DATE',
+				],
+				[
+					'relation' => 'OR',
+					[
+						'key'     => 'end_date',
+						'value'   => '',
+						'compare' => '=',
+					],
+					[
+						'key'     => 'end_date',
+						'compare' => 'NOT EXISTS',
+					],
+				],
+			],
+		],
+	],
 ] );
 
 $sponsors = new WP_Query( [
