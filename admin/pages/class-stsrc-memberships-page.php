@@ -31,37 +31,8 @@ class STSRC_Memberships_Page {
 	 * @return   array    Array of benefit options (key => label)
 	 */
 	private function get_benefits(): array {
-		// Try to get benefits from ACF field definition
-		if ( function_exists( 'acf_get_field' ) ) {
-			$field = acf_get_field( 'various_membership_benefits' );
-			if ( $field && isset( $field['choices'] ) && is_array( $field['choices'] ) ) {
-				// Convert ACF choices to our format (value => label)
-				// ACF stores as label => label, we need to create keys
-				$benefits = array();
-				foreach ( $field['choices'] as $key => $label ) {
-					// Use the key if it's not numeric, otherwise create a slug from label
-					$benefit_key = is_numeric( $key ) ? sanitize_key( str_replace( array( ' ', '/', '&' ), array( '_', '_', 'and' ), strtolower( $label ) ) ) : $key;
-					$benefits[ $benefit_key ] = $label;
-				}
-				if ( ! empty( $benefits ) ) {
-					return $benefits;
-				}
-			}
-		}
-
-		// Fallback to default benefits if ACF is not available or field not found
-		return array(
-			'up_to_5_people'        => 'Up to 5 people',
-			'2_people'              => '2 people',
-			'1_person'              => '1 person',
-			'pool_use_for_season'   => 'Pool use for season',
-			'lakefront_and_dock'    => 'Lakefront and Dock',
-			'playground'            => 'Playground',
-			'tennis_pickleball'     => 'Tennis/Pickleball Court',
-			'dog_run'               => 'Dog Run',
-			'pavilion'              => 'Pavilion',
-			'membership_voting'      => 'Membership Voting Rights',
-		);
+		require_once plugin_dir_path( dirname( dirname( __FILE__ ) ) ) . 'includes/database/class-stsrc-membership-db.php';
+		return STSRC_Membership_DB::get_benefit_labels();
 	}
 
 	/**

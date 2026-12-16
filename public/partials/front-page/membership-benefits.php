@@ -48,7 +48,7 @@ if ( empty( $all_benefits ) ) {
 				<tbody>
 					<?php foreach ( $all_benefits as $benefit ) : ?>
 						<tr>
-							<td><?php echo esc_html( $benefit ); ?></td>
+							<td><?php echo esc_html( STSRC_Membership_DB::get_benefit_label( (string) $benefit ) ); ?></td>
 							<?php foreach ( $membership_types as $type ) :
 								$type_benefits = is_array( $type['benefits'] ) ? $type['benefits'] : [];
 							?>

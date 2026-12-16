@@ -25,6 +25,63 @@
 class STSRC_Membership_DB {
 
 	/**
+	 * Get the available membership benefits as key => display label.
+	 *
+	 * Reads the choices from the ACF 'various_membership_benefits' field when
+	 * available, otherwise falls back to the built-in list.
+	 *
+	 * @since    1.26.5
+	 * @return   array    Benefit labels keyed by benefit key
+	 */
+	public static function get_benefit_labels(): array {
+		if ( function_exists( 'acf_get_field' ) ) {
+			$field = acf_get_field( 'various_membership_benefits' );
+			if ( $field && isset( $field['choices'] ) && is_array( $field['choices'] ) ) {
+				// ACF may store choices as label => label; derive keys from numeric entries.
+				$benefits = array();
+				foreach ( $field['choices'] as $key => $label ) {
+					$benefit_key = is_numeric( $key ) ? sanitize_key( str_replace( array( ' ', '/', '&' ), array( '_', '_', 'and' ), strtolower( $label ) ) ) : $key;
+					$benefits[ $benefit_key ] = $label;
+				}
+				if ( ! empty( $benefits ) ) {
+					return $benefits;
+				}
+			}
+		}
+
+		return array(
+			'up_to_5_people'      => 'Up to 5 people',
+			'2_people'            => '2 people',
+			'1_person'            => '1 person',
+			'pool_use_for_season' => 'Pool use for season',
+			'lakefront_and_dock'  => 'Lakefront and Dock',
+			'playground'          => 'Playground',
+			'tennis_pickleball'   => 'Tennis/Pickleball Court',
+			'dog_run'             => 'Dog Run',
+			'pavilion'            => 'Pavilion',
+			'membership_voting'   => 'Membership Voting Rights',
+		);
+	}
+
+	/**
+	 * Get the display label for a benefit key.
+	 *
+	 * Unknown keys are humanized (e.g. "guest_passes" becomes "Guest passes").
+	 *
+	 * @since    1.26.5
+	 * @param    string   $key    Benefit key
+	 * @return   string           Display label
+	 */
+	public static function get_benefit_label( string $key ): string {
+		static $labels = null;
+		if ( null === $labels ) {
+			$labels = self::get_benefit_labels();
+		}
+
+		return $labels[ $key ] ?? ucfirst( str_replace( '_', ' ', $key ) );
+	}
+
+	/**
 	 * Create a new membership type record.
 	 *
 	 * @since    1.0.0
