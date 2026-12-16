@@ -3,6 +3,7 @@
  * Upcoming Events Section Partial
  *
  * Expects: $events (WP_Query of 'event' CPT)
+ * Optional: $events_modifier (extra class on the section, e.g. stsrc-events--shallow)
  *
  * @package    Smoketree_Plugin
  * @subpackage Smoketree_Plugin/public/partials/front-page
@@ -17,7 +18,7 @@ if ( ! $events->have_posts() ) {
 }
 ?>
 
-<section id="upcoming_events" class="stsrc-events">
+<section id="upcoming_events" class="stsrc-events <?php echo esc_attr( $events_modifier ?? '' ); ?>">
 	<div class="stsrc-events__inner">
 		<h2 class="stsrc-events__title">Upcoming Events</h2>
 		<div class="stsrc-events__grid">

@@ -398,8 +398,13 @@
    ========================================================================== */
 
 .stsrc-events {
-	background: #fff;
+	background-color: #243b49;
 	padding: 5rem 1.5rem;
+}
+
+/* Logged-in members see events right below the hero, so it sits shallow. */
+.stsrc-events--shallow {
+	background-color: #3f7b9d;
 }
 
 .stsrc-events__inner {
@@ -410,7 +415,7 @@
 .stsrc-events__title {
 	font-size: 1.875rem;
 	text-align: center;
-	color: #000;
+	color: #fff;
 	margin: 0 0 2.5rem;
 }
 
@@ -424,7 +429,7 @@
 .stsrc-events__card {
 	width: 350px;
 	background: #fff;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 	border-radius: 0.5rem;
 	overflow: hidden;
 	text-align: center;
@@ -486,8 +491,9 @@
 
 .stsrc-events__cta {
 	display: inline-block;
-	background: #3b82f6;
-	color: #fff;
+	background: #fff;
+	color: #243b49;
+	font-weight: 600;
 	padding: 0.5rem 1rem;
 	border-radius: 9999px;
 	font-size: 0.875rem;
@@ -496,8 +502,8 @@
 }
 
 .stsrc-events__cta:hover {
-	background: #1d4ed8;
-	color: #fff;
+	background: #dbe7ee;
+	color: #243b49;
 	text-decoration: none;
 }
 

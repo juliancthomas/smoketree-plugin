@@ -88,7 +88,7 @@ $sponsors = new WP_Query( [
 ] );
 
 if ( is_user_logged_in() ) {
-	$hero_next_color = $events->have_posts() ? '#ffffff' : '#48758f';
+	$hero_next_color = $events->have_posts() ? '#3f7b9d' : '#48758f';
 } else {
 	$hero_next_color = '#3f7b9d';
 }
@@ -121,8 +121,9 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 	<?php if ( is_user_logged_in() ) : ?>
 
 		<?php if ( $events->have_posts() ) : ?>
+			<?php $events_modifier = 'stsrc-events--shallow'; ?>
 			<?php require $partials_dir . 'upcoming-events.php'; ?>
-			<?php stsrc_wave_divider( '#ffffff', '#48758f', 2 ); ?>
+			<?php stsrc_wave_divider( '#3f7b9d', '#48758f', 2 ); ?>
 		<?php endif; ?>
 
 		<?php require $partials_dir . 'about-us.php'; ?>
@@ -139,9 +140,9 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		<?php require $partials_dir . 'membership-benefits.php'; ?>
 
 		<?php if ( $events->have_posts() ) : ?>
-			<?php stsrc_wave_divider( '#345365', '#ffffff', 1 ); ?>
+			<?php stsrc_wave_divider( '#345365', '#243b49', 1 ); ?>
 			<?php require $partials_dir . 'upcoming-events.php'; ?>
-			<?php stsrc_wave_divider( '#ffffff', '#f3f4f6', 2 ); ?>
+			<?php stsrc_wave_divider( '#243b49', '#f3f4f6', 2 ); ?>
 		<?php else : ?>
 			<?php stsrc_wave_divider( '#345365', '#f3f4f6', 1 ); ?>
 		<?php endif; ?>
