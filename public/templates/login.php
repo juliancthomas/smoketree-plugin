@@ -29,20 +29,20 @@ $loggedout_flag = isset( $request_params['loggedout'] ) ? sanitize_text_field( $
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<div class="stsrc-login-page">
+<main id="stsrc-main" tabindex="-1" class="stsrc-login-page">
 	<div class="stsrc-login-container">
 		<div class="stsrc-login-box">
 			<!-- Logo and Branding -->
 			<div class="stsrc-login-header">
 				<img src="<?php echo esc_url( content_url( '/uploads/2026/02/450163785_915335023731570_93323246259874532_n-1.jpg' ) ); ?>" 
-					 alt="<?php echo esc_attr__( 'Smoketree Swim and Recreation Club', 'smoketree-plugin' ); ?>" 
+					 alt=""
 					 class="stsrc-login-logo">
 				<h1><?php echo esc_html__( 'Smoketree Swim and Recreation Club', 'smoketree-plugin' ); ?></h1>
 				<p class="stsrc-login-subtitle"><?php echo esc_html__( 'Member Login', 'smoketree-plugin' ); ?></p>
 			</div>
 			
 			<?php if ( 'failed' === $login_flag ) : ?>
-				<div class="stsrc-notice error">
+				<div class="stsrc-notice error" role="alert">
 					<p><?php echo esc_html__( 'Invalid username or password. Please try again.', 'smoketree-plugin' ); ?></p>
 				</div>
 			<?php endif; ?>
@@ -58,7 +58,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_login_nonce' ) ); ?>">
 				<input type="hidden" name="redirect_to" value="<?php echo esc_attr( $redirect_to ); ?>">
 				
-				<div id="stsrc-form-messages"></div>
+				<div id="stsrc-form-messages" role="alert"></div>
 
 				<div class="stsrc-form-group">
 					<label for="user_login"><?php echo esc_html__( 'Username', 'smoketree-plugin' ); ?></label>
@@ -103,7 +103,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 					<a href="<?php echo esc_url( home_url( '/forgot-password' ) ); ?>">
 						<?php echo esc_html__( 'Forgot your password?', 'smoketree-plugin' ); ?>
 					</a>
-					<span class="stsrc-separator">|</span>
+					<span class="stsrc-separator" aria-hidden="true">|</span>
 					<a href="<?php echo esc_url( home_url( '/register' ) ); ?>">
 						<?php echo esc_html__( 'Register', 'smoketree-plugin' ); ?>
 					</a>
@@ -111,7 +111,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			</form>
 		</div>
 	</div>
-</div>
+</main>
 
 <script>
 jQuery(document).ready(function($) {

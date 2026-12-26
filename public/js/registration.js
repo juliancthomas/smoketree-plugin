@@ -77,7 +77,7 @@
 			$el.removeClass('is-success is-error').addClass(type === 'success' ? 'is-success' : 'is-error');
 			var html = message;
 			if (includeRemove) {
-				html += ' <a href="#" class="stsrc-discount-remove" id="stsrc-remove-discount">Remove</a>';
+				html += ' <button type="button" class="stsrc-discount-remove" id="stsrc-remove-discount" aria-label="Remove discount">Remove</button>';
 			}
 			$el.html(html);
 		}

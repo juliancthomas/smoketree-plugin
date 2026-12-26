@@ -42,12 +42,13 @@ $guest_pass_balance = $data['guest_pass_balance'] ?? 0;
 
 <!-- Purchase Guest Passes Modal -->
 <div class="stsrc-modal-overlay" id="stsrc-purchase-guest-passes-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-purchase-guest-passes-modal-title">
 		<div class="stsrc-modal-header">
-			<h2><?php echo esc_html__( 'Purchase Guest Passes', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<h2 id="stsrc-purchase-guest-passes-modal-title"><?php echo esc_html__( 'Purchase Guest Passes', 'smoketree-plugin' ); ?></h2>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-purchase-guest-passes-form">
 				<input type="hidden" name="action" value="stsrc_purchase_guest_passes">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_guest_pass_nonce' ) ); ?>">

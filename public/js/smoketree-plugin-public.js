@@ -41,7 +41,7 @@
 			$(document).on('click', '.stsrc-modal-close, .stsrc-modal-overlay', this.closeModal);
 
 			// Password confirmation validation
-			$(document).on('input', 'input[name="password_confirm"], input[name="confirm_password"]', this.validatePasswordMatch);
+			$(document).on('input', 'input[name="password"], input[name="new_password"], input[name="password_confirm"], input[name="confirm_password"]', this.validatePasswordMatch);
 		},
 
 		/**
@@ -233,6 +233,7 @@
 			const $addAnotherBtn = $('#stsrc-add-another-member-btn');
 			const slotsAvailable = parseInt($('#stsrc-extra-member-slots-available').val()) || 0;
 			let slotCount = 1;
+			let slotUid = 0;
 
 			function calculateFee(amount, method) {
 				const rate = FEE_RATES[method];
@@ -270,29 +271,31 @@
 			function addSlot() {
 				if (slotCount >= slotsAvailable) return;
 				const index = slotCount;
+				const fieldId = 'stsrc-em-' + (++slotUid);
 				const $slot = $(
 					'<div class="stsrc-extra-member-slot" data-index="' + index + '">' +
 						'<div class="stsrc-extra-member-slot__header">' +
 							'<strong>Extra Member ' + (index + 1) + '</strong>' +
-							'<button type="button" class="stsrc-extra-member-slot__remove">&times;</button>' +
+							'<button type="button" class="stsrc-extra-member-slot__remove" aria-label="Remove extra member ' + (index + 1) + '"><span aria-hidden="true">&times;</span></button>' +
 						'</div>' +
 						'<div class="stsrc-form-row">' +
 							'<div class="stsrc-form-group">' +
-								'<label>First Name</label>' +
-								'<input type="text" name="members[' + index + '][first_name]" required>' +
+								'<label for="' + fieldId + '-first_name">First Name</label>' +
+								'<input type="text" id="' + fieldId + '-first_name" name="members[' + index + '][first_name]" required>' +
 							'</div>' +
 							'<div class="stsrc-form-group">' +
-								'<label>Last Name</label>' +
-								'<input type="text" name="members[' + index + '][last_name]" required>' +
+								'<label for="' + fieldId + '-last_name">Last Name</label>' +
+								'<input type="text" id="' + fieldId + '-last_name" name="members[' + index + '][last_name]" required>' +
 							'</div>' +
 						'</div>' +
 						'<div class="stsrc-form-group">' +
-							'<label>Email (optional)</label>' +
-							'<input type="email" name="members[' + index + '][email]">' +
+							'<label for="' + fieldId + '-email">Email (optional)</label>' +
+							'<input type="email" id="' + fieldId + '-email" name="members[' + index + '][email]">' +
 						'</div>' +
 					'</div>'
 				);
 				$slotsContainer.append($slot);
+				$slot.find('input').first().trigger('focus');
 				slotCount++;
 
 				if (slotCount >= slotsAvailable) {
@@ -315,7 +318,7 @@
 				$(this).closest('.stsrc-extra-member-slot').remove();
 				slotCount = $slotsContainer.children('.stsrc-extra-member-slot').length;
 				if (slotCount < slotsAvailable) {
-					$addAnotherBtn.removeClass('stsrc-hidden');
+					$addAnotherBtn.removeClass('stsrc-hidden').trigger('focus');
 				}
 				updateSummary();
 			});
@@ -704,9 +707,14 @@
 		 * Validate password match
 		 */
 		validatePasswordMatch: function() {
-			const $confirm = $(this);
-			const $password = $confirm.closest('form').find('input[name="password"], input[name="new_password"]');
-			
+			const $form = $(this).closest('form');
+			const $confirm = $form.find('input[name="password_confirm"], input[name="confirm_password"]');
+			const $password = $form.find('input[name="password"], input[name="new_password"]');
+
+			if (!$confirm.length) {
+				return;
+			}
+
 			if ($password.length && $confirm.val() && $password.val() !== $confirm.val()) {
 				$confirm[0].setCustomValidity('Passwords do not match.');
 			} else {
@@ -721,8 +729,19 @@
 			type = type || 'info';
 			$container = $container || $('#stsrc-portal-messages, #stsrc-form-messages');
 			
+			// The page is covered while a dialog is open, so show its errors inside it.
+			const $openModal = $('.stsrc-modal-overlay.active .stsrc-modal-messages');
+			if (type === 'error' && $openModal.length) {
+				$container = $openModal;
+			}
+
 			const $notice = $('<div class="stsrc-notice ' + type + '"><p>' + message + '</p></div>');
 			$container.html($notice);
+
+			// Errors stay until resolved so there is time to read them.
+			if (type === 'error') {
+				return;
+			}
 
 			// Auto-hide after 5 seconds
 			setTimeout(() => {

@@ -30,15 +30,14 @@ if ( ! $events->have_posts() ) {
 								loading="lazy"
 								src="<?php the_post_thumbnail_url( 'medium' ); ?>"
 								class="stsrc-events__card-img"
-								alt="<?php echo esc_attr( get_the_title() ); ?>"
+								alt="<?php echo esc_attr( get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true ) ); ?>"
 							>
 						<?php endif; ?>
 						<div class="stsrc-events__card-body">
 							<h3 class="stsrc-events__card-name"><?php the_title(); ?></h3>
-							<table class="stsrc-events__card-table">
-								<tr>
-									<td class="stsrc-events__card-label">Date &amp; Time</td>
-									<td class="stsrc-events__card-date">
+							<dl class="stsrc-events__card-details">
+									<dt class="stsrc-events__card-label">Date &amp; Time</dt>
+									<dd class="stsrc-events__card-date">
 									<?php
 										$start_raw = get_field( 'start_date', false, false );
 										$end_raw   = get_field( 'end_date', false, false );
@@ -55,21 +54,16 @@ if ( ! $events->have_posts() ) {
 
 										echo esc_html( $date_text );
 									?>
-									</td>
-								</tr>
-								<tr>
-									<td class="stsrc-events__card-label">Location</td>
-									<td class="stsrc-events__card-value"><?php the_field( 'location' ); ?></td>
-								</tr>
-								<tr>
-									<td class="stsrc-events__card-label">Cost</td>
-									<td class="stsrc-events__card-value">
+									</dd>
+									<dt class="stsrc-events__card-label">Location</dt>
+									<dd class="stsrc-events__card-value"><?php the_field( 'location' ); ?></dd>
+									<dt class="stsrc-events__card-label">Cost</dt>
+									<dd class="stsrc-events__card-value">
 										<span class="stsrc-events__card-cost">
 											<?php echo get_field( 'event_cost' ) ? esc_html( get_field( 'event_cost' ) ) : 'Free!'; ?>
 										</span>
-									</td>
-								</tr>
-							</table>
+									</dd>
+							</dl>
 						</div>
 					</a>
 				</div>

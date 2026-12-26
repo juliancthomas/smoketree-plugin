@@ -117,11 +117,11 @@ if ( function_exists( 'get_field' ) ) {
 
 			<div class="tab-content">
 				<!-- Step 1: Choose Plan -->
-				<div id="stsrc-step-plan" class="tab-pane" role="tabpanel">
-					<h3><?php echo esc_html__( 'Select Your Membership Plan', 'smoketree-plugin' ); ?></h3>
+				<div id="stsrc-step-plan" class="tab-pane" role="group" aria-labelledby="stsrc-step-plan-title">
+					<h3 id="stsrc-step-plan-title" tabindex="-1"><?php echo esc_html__( 'Select Your Membership Plan', 'smoketree-plugin' ); ?></h3>
 					<p class="stsrc-description"><?php echo esc_html__( 'Choose the plan that best fits your needs.', 'smoketree-plugin' ); ?></p>
 
-					<div class="stsrc-renewal-cards">
+					<div class="stsrc-renewal-cards" role="radiogroup" aria-labelledby="stsrc-step-plan-title">
 						<?php foreach ( $types as $type ) : ?>
 							<?php
 							$type_id       = (int) ( $type['membership_type_id'] ?? 0 );
@@ -142,7 +142,7 @@ if ( function_exists( 'get_field' ) ) {
 									<?php checked( $is_current ); ?>
 								>
 								<div class="stsrc-renewal-card__header">
-									<h3><?php echo esc_html( $type_name ); ?></h3>
+									<h4><?php echo esc_html( $type_name ); ?></h4>
 									<span class="stsrc-renewal-card__price"><?php echo esc_html( '$' . number_format( $type_price, 2 ) ); ?></span>
 								</div>
 								<?php if ( $is_current ) : ?>
@@ -166,8 +166,8 @@ if ( function_exists( 'get_field' ) ) {
 				</div>
 
 				<!-- Step 2: Manage Members (auto-skipped for Individual) -->
-				<div id="stsrc-step-members" class="tab-pane" role="tabpanel">
-					<h3><?php echo esc_html__( 'Manage Your Members', 'smoketree-plugin' ); ?></h3>
+				<div id="stsrc-step-members" class="tab-pane" role="group" aria-labelledby="stsrc-step-members-title">
+					<h3 id="stsrc-step-members-title" tabindex="-1"><?php echo esc_html__( 'Manage Your Members', 'smoketree-plugin' ); ?></h3>
 					<p class="stsrc-description"><?php echo esc_html__( 'Manage the members included in your renewal.', 'smoketree-plugin' ); ?></p>
 
 					<div class="stsrc-renewal-members__group" id="stsrc-renewal-family-group" style="display:none;">
@@ -196,7 +196,7 @@ if ( function_exists( 'get_field' ) ) {
 						<button type="button" class="stsrc-add-member-btn" id="stsrc-add-family-btn">
 							+ <?php echo esc_html__( 'Add Family Member', 'smoketree-plugin' ); ?>
 						</button>
-						<p class="stsrc-renewal-members__hint" id="stsrc-family-hint" style="display:none;"></p>
+						<p class="stsrc-renewal-members__hint" id="stsrc-family-hint" role="status" style="display:none;"></p>
 					</div>
 
 					<div class="stsrc-renewal-members__group" id="stsrc-renewal-extras-group" style="display:none;">
@@ -233,11 +233,11 @@ if ( function_exists( 'get_field' ) ) {
 				</div>
 
 				<!-- Step 3: Payment Method -->
-				<div id="stsrc-step-payment" class="tab-pane" role="tabpanel">
-					<h3><?php echo esc_html__( 'Choose Your Payment Method', 'smoketree-plugin' ); ?></h3>
+				<div id="stsrc-step-payment" class="tab-pane" role="group" aria-labelledby="stsrc-step-payment-title">
+					<h3 id="stsrc-step-payment-title" tabindex="-1"><?php echo esc_html__( 'Choose Your Payment Method', 'smoketree-plugin' ); ?></h3>
 					<p class="stsrc-description"><?php echo esc_html__( 'Select how you would like to pay for your renewal.', 'smoketree-plugin' ); ?></p>
 
-					<div class="stsrc-renewal-payment-methods">
+					<div class="stsrc-renewal-payment-methods" role="radiogroup" aria-labelledby="stsrc-step-payment-title">
 						<label><input type="radio" name="payment_method" value="card" checked> <?php echo esc_html__( 'Credit/Debit Card', 'smoketree-plugin' ); ?></label>
 						<label><input type="radio" name="payment_method" value="ach"> <?php echo esc_html__( 'Bank Account (ACH)', 'smoketree-plugin' ); ?></label>
 						<label><input type="radio" name="payment_method" value="zelle"> <?php echo esc_html__( 'Zelle', 'smoketree-plugin' ); ?></label>
@@ -261,7 +261,7 @@ if ( function_exists( 'get_field' ) ) {
 						<h4><?php echo esc_html__( 'Auto-Renewal for Next Season', 'smoketree-plugin' ); ?></h4>
 
 						<?php if ( ! empty( $auto_renewal_text ) ) : ?>
-							<div class="stsrc-legal-text" tabindex="0"><?php echo wp_kses_post( $auto_renewal_text ); ?></div>
+							<div class="stsrc-legal-text" tabindex="0" role="region" aria-label="<?php echo esc_attr__( 'Auto-renewal terms', 'smoketree-plugin' ); ?>"><?php echo wp_kses_post( $auto_renewal_text ); ?></div>
 						<?php endif; ?>
 
 						<label class="stsrc-checkbox-label">
@@ -275,8 +275,8 @@ if ( function_exists( 'get_field' ) ) {
 				</div>
 
 				<!-- Step 4: Review & Submit -->
-				<div id="stsrc-step-review" class="tab-pane" role="tabpanel">
-					<h3><?php echo esc_html__( 'Review Your Renewal', 'smoketree-plugin' ); ?></h3>
+				<div id="stsrc-step-review" class="tab-pane" role="group" aria-labelledby="stsrc-step-review-title">
+					<h3 id="stsrc-step-review-title" tabindex="-1"><?php echo esc_html__( 'Review Your Renewal', 'smoketree-plugin' ); ?></h3>
 					<p class="stsrc-description"><?php echo esc_html__( 'Please confirm your selections before submitting.', 'smoketree-plugin' ); ?></p>
 
 					<div class="stsrc-review-selections">

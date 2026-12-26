@@ -135,12 +135,13 @@ if ( $is_active_member && '' !== $affiliate_code ) {
 
 <!-- Edit Profile Modal -->
 <div class="stsrc-modal-overlay" id="stsrc-edit-profile-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-edit-profile-modal-title">
 		<div class="stsrc-modal-header">
-			<h2><?php echo esc_html__( 'Edit Profile', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<h2 id="stsrc-edit-profile-modal-title"><?php echo esc_html__( 'Edit Profile', 'smoketree-plugin' ); ?></h2>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-edit-profile-form">
 				<input type="hidden" name="action" value="stsrc_update_profile">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_profile_nonce' ) ); ?>">
@@ -203,30 +204,31 @@ if ( $is_active_member && '' !== $affiliate_code ) {
 
 <!-- Change Password Modal -->
 <div class="stsrc-modal-overlay" id="stsrc-change-password-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-change-password-modal-title">
 		<div class="stsrc-modal-header">
-			<h2><?php echo esc_html__( 'Change Password', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<h2 id="stsrc-change-password-modal-title"><?php echo esc_html__( 'Change Password', 'smoketree-plugin' ); ?></h2>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-change-password-form">
 				<input type="hidden" name="action" value="stsrc_change_password">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_password_nonce' ) ); ?>">
 				
 				<div class="stsrc-form-group">
 					<label for="current_password"><?php echo esc_html__( 'Current Password', 'smoketree-plugin' ); ?></label>
-					<input type="password" name="current_password" id="current_password" required>
+					<input type="password" name="current_password" id="current_password" autocomplete="current-password" required>
 				</div>
 				
 				<div class="stsrc-form-group">
 					<label for="new_password"><?php echo esc_html__( 'New Password', 'smoketree-plugin' ); ?></label>
-					<input type="password" name="new_password" id="new_password" required minlength="8">
-					<small><?php echo esc_html__( 'Must be at least 8 characters long.', 'smoketree-plugin' ); ?></small>
+					<input type="password" name="new_password" id="new_password" aria-describedby="stsrc-password-hint" autocomplete="new-password" required minlength="8">
+					<small id="stsrc-password-hint"><?php echo esc_html__( 'Must be at least 8 characters long.', 'smoketree-plugin' ); ?></small>
 				</div>
 				
 				<div class="stsrc-form-group">
 					<label for="confirm_password"><?php echo esc_html__( 'Confirm New Password', 'smoketree-plugin' ); ?></label>
-					<input type="password" name="confirm_password" id="confirm_password" required minlength="8">
+					<input type="password" name="confirm_password" id="confirm_password" autocomplete="new-password" required minlength="8">
 				</div>
 				
 				<div class="stsrc-modal-footer">

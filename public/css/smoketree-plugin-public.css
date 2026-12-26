@@ -42,7 +42,7 @@
 .stsrc-hero__overlay {
 	position: absolute;
 	inset: 0;
-	background: rgba(0, 0, 0, 0.5);
+	background: rgba(0, 0, 0, 0.55); /* Keeps white text at 4.5:1 even over a white photo */
 }
 
 .stsrc-hero__content {
@@ -273,7 +273,7 @@
 }
 
 .stsrc-about a {
-	color: #ececec;
+	color: #fff;
 	text-decoration: underline;
 }
 
@@ -285,7 +285,7 @@
 .stsrc-about__title {
 	font-size: 1.875rem;
 	text-align: center;
-	color: #ececec;
+	color: #fff;
 	margin: 0 0 2.5rem;
 }
 
@@ -311,7 +311,7 @@
 .stsrc-about__text {
 	width: 100%;
 	font-size: 1.125rem;
-	color: #ececec;
+	color: #fff;
 }
 
 @media (min-width: 640px) {
@@ -385,12 +385,16 @@
 }
 
 .stsrc-benefits__table th:first-child,
-.stsrc-benefits__table td:first-child {
+.stsrc-benefits__table tbody th {
 	position: sticky;
 	left: 0;
 	background-color: #345365;
 	text-align: left;
 	min-width: 160px;
+}
+
+.stsrc-benefits__table tbody th {
+	font-weight: 400;
 }
 
 /* ==========================================================================
@@ -459,9 +463,24 @@
 	color: #000;
 }
 
-.stsrc-events__card-table {
-	width: 100%;
+.stsrc-events__card-details {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
 	text-align: left;
+}
+
+.stsrc-events__card-details dd {
+	margin: 0;
+}
+
+/* The card clips overflow, so draw the focus ring inside it */
+.stsrc-events__card a:focus-visible {
+	display: block;
+	outline: 4px solid #111827;
+	outline-offset: -4px;
+	box-shadow: none;
 }
 
 .stsrc-events__card-label {
@@ -536,7 +555,7 @@
 
 .stsrc-newsletter__latest-cta {
 	display: inline-block;
-	background: #538f85;
+	background: #3c6b65;
 	color: #fff;
 	font-weight: 600;
 	padding: 0.75rem 1.5rem;
@@ -546,7 +565,7 @@
 }
 
 .stsrc-newsletter__latest-cta:hover {
-	background: #3c6b65;
+	background: #2f5550;
 	color: #fff;
 	text-decoration: none;
 }
@@ -665,8 +684,8 @@
 	--stsrc-primary-dark: #135e96;
 	--stsrc-primary-light: #72aee6;
 	--stsrc-secondary: #646970;
-	--stsrc-success: #00a32a;
-	--stsrc-error: #d63638;
+	--stsrc-success: #007a1f;
+	--stsrc-error: #b32d2e;
 	--stsrc-warning: #f0b849;
 	--stsrc-info: #2271b1;
 	
@@ -875,7 +894,7 @@
 }
 
 .stsrc-button-danger:hover {
-	background: #b32d2e;
+	background: #8a2424;
 }
 
 .stsrc-button-success {
@@ -884,7 +903,7 @@
 }
 
 .stsrc-button-success:hover {
-	background: #008a20;
+	background: #005f18;
 }
 
 .stsrc-button-large {
@@ -969,6 +988,7 @@ body.admin-bar .stsrc-progress-bar {
 	margin-bottom: var(--stsrc-spacing-lg);
 }
 
+.stsrc-group-label,
 .stsrc-form-group label {
 	display: block;
 	margin-bottom: var(--stsrc-spacing-xs);
@@ -986,7 +1006,7 @@ body.admin-bar .stsrc-progress-bar {
 .stsrc-form-group textarea {
 	width: 100%;
 	padding: var(--stsrc-spacing-sm) var(--stsrc-spacing-md);
-	border: 1px solid var(--stsrc-border);
+	border: 1px solid var(--stsrc-border-dark);
 	border-radius: var(--stsrc-radius-md);
 	background: var(--stsrc-bg-primary);
 	color: var(--stsrc-text-primary);
@@ -1003,7 +1023,7 @@ body.admin-bar .stsrc-progress-bar {
 #stsrc-place-autocomplete::part(input) {
 	width: 100%;
 	padding: var(--stsrc-spacing-sm) var(--stsrc-spacing-md);
-	border: 1px solid var(--stsrc-border);
+	border: 1px solid var(--stsrc-border-dark);
 	border-radius: var(--stsrc-radius-md);
 	background: var(--stsrc-bg-primary);
 	background-image: none;
@@ -1015,15 +1035,33 @@ body.admin-bar .stsrc-progress-bar {
 .stsrc-form-group input:focus,
 .stsrc-form-group select:focus,
 .stsrc-form-group textarea:focus {
-	outline: none;
+	outline: 2px solid var(--stsrc-primary);
+	outline-offset: 1px;
 	border-color: var(--stsrc-primary);
 	box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.1);
 }
 
 #stsrc-place-autocomplete::part(input):focus {
-	outline: none;
+	outline: 2px solid var(--stsrc-primary);
+	outline-offset: 1px;
 	border-color: var(--stsrc-primary);
 	box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.1);
+}
+
+.stsrc-inline-error {
+	display: block;
+	margin: var(--stsrc-spacing-xs) 0 0;
+	color: var(--stsrc-error);
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.stsrc-inline-error[hidden] {
+	display: none;
+}
+
+.stsrc-form-group [aria-invalid="true"] {
+	border-color: var(--stsrc-error);
 }
 
 .stsrc-form-group small {
@@ -1178,6 +1216,12 @@ body.admin-bar .stsrc-progress-bar {
 	width: 0;
 	height: 0;
 	pointer-events: none;
+}
+
+.stsrc-membership-card__radio:focus-visible + .stsrc-membership-card__inner {
+	outline: 3px solid var(--stsrc-primary-dark);
+	outline-offset: 3px;
+	border-radius: var(--stsrc-radius-md);
 }
 
 .stsrc-membership-card__inner {
@@ -1361,6 +1405,10 @@ body.admin-bar .stsrc-progress-bar {
 
 .stsrc-discount-remove {
 	margin-left: 8px;
+	padding: 2px 4px;
+	border: 0;
+	background: none;
+	font: inherit;
 	color: var(--stsrc-error);
 	text-decoration: underline;
 	cursor: pointer;
@@ -1600,7 +1648,7 @@ body.admin-bar .stsrc-progress-bar {
 .stsrc-qty-input {
 	width: 5rem;
 	padding: var(--stsrc-spacing-sm) var(--stsrc-spacing-md);
-	border: 1px solid var(--stsrc-border);
+	border: 1px solid var(--stsrc-border-dark);
 	border-radius: var(--stsrc-radius-md);
 	background: var(--stsrc-bg-primary);
 	color: var(--stsrc-text-primary);

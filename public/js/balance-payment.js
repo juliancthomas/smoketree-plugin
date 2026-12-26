@@ -100,11 +100,13 @@
 
 			if (message) {
 				$error.removeClass('stsrc-hidden').text(message);
+				$amountInput.attr('aria-invalid', 'true');
 				$submit.prop('disabled', true);
 				return false;
 			}
 
 			$error.addClass('stsrc-hidden').text('');
+			$amountInput.removeAttr('aria-invalid');
 			$submit.prop('disabled', false);
 			return true;
 		}
@@ -123,6 +125,12 @@
 		$modal.on('click', '[data-close="1"]', function(e) {
 			e.preventDefault();
 			closeModal();
+		});
+
+		$(document).on('keydown', function(e) {
+			if (e.key === 'Escape' && !$modal.hasClass('stsrc-hidden')) {
+				closeModal();
+			}
 		});
 
 		$amountInput.on('input change', validateAndPreview);

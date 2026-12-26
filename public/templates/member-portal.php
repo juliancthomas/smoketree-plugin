@@ -138,7 +138,7 @@ $renewal_pay_method    = isset( $request_params['payment_method'] ) ? sanitize_t
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<div class="stsrc-member-portal">
+<main id="stsrc-main" tabindex="-1" class="stsrc-member-portal">
 	<div class="stsrc-container">
 		<div class="stsrc-portal-header">
 			<div class="stsrc-portal-greeting">
@@ -164,7 +164,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			</div>
 		<?php endif; ?>
 
-		<div id="stsrc-portal-messages"></div>
+		<div id="stsrc-portal-messages" role="alert"></div>
 
 		<?php
 		$portal_announcement = function_exists( 'get_field' ) ? get_field( 'stsrc_portal_announcement' ) : get_post_meta( get_the_ID(), 'stsrc_portal_announcement', true );
@@ -230,7 +230,8 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 									<button
 										type="button"
 										class="stsrc-button stsrc-button-secondary stsrc-restore-family-member"
-										data-id="<?php echo esc_attr( $family_member['family_member_id'] ); ?>">
+										data-id="<?php echo esc_attr( $family_member['family_member_id'] ); ?>"
+										aria-label="<?php echo esc_attr( sprintf( /* translators: %s: member name */ __( 'Restore %s', 'smoketree-plugin' ), $family_member['first_name'] . ' ' . $family_member['last_name'] ) ); ?>">
 										<?php echo esc_html__( 'Restore', 'smoketree-plugin' ); ?>
 									</button>
 								</div>
@@ -254,7 +255,8 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 									<button
 										type="button"
 										class="stsrc-button stsrc-button-secondary stsrc-restore-extra-member"
-										data-id="<?php echo esc_attr( $extra_member['extra_member_id'] ); ?>">
+										data-id="<?php echo esc_attr( $extra_member['extra_member_id'] ); ?>"
+										aria-label="<?php echo esc_attr( sprintf( /* translators: %s: member name */ __( 'Restore %s', 'smoketree-plugin' ), $extra_member['first_name'] . ' ' . $extra_member['last_name'] ) ); ?>">
 										<?php echo esc_html__( 'Restore', 'smoketree-plugin' ); ?>
 									</button>
 								</div>
@@ -273,7 +275,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			<?php include plugin_dir_path( __FILE__ ) . '../partials/member-transaction-history.php'; ?>
 		<?php endif; ?>
 	</div>
-</div>
+</main>
 
 <?php
 // Load plugin footer

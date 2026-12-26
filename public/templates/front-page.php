@@ -115,7 +115,7 @@ $partials_dir = plugin_dir_path( __FILE__ ) . '../partials/front-page/';
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<main>
+<main id="stsrc-main" tabindex="-1">
 	<?php require $partials_dir . 'hero-section.php'; ?>
 
 	<?php if ( is_user_logged_in() ) : ?>

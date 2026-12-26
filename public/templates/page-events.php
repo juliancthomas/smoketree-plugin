@@ -32,7 +32,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
 
-<main class="stsrc-events">
+<main id="stsrc-main" tabindex="-1" class="stsrc-events">
 
 	<?php while ( have_posts() ) : the_post(); ?>
 	<section class="stsrc-events__intro">
@@ -68,11 +68,14 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 				<a href="<?php echo esc_url( $post_url ); ?>" class="stsrc-event-card">
 					<div class="stsrc-event-card__image-wrap">
 						<?php if ( has_post_thumbnail() ) : ?>
-							<?php the_post_thumbnail( 'medium_large', array( 'class' => 'stsrc-event-card__image' ) ); ?>
+							<?php the_post_thumbnail( 'medium_large', array(
+								'class' => 'stsrc-event-card__image',
+								'alt'   => (string) get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true ),
+							) ); ?>
 						<?php else : ?>
 							<div class="stsrc-event-card__image stsrc-event-card__placeholder"></div>
 						<?php endif; ?>
-						<span class="stsrc-event-card__badge">
+						<span class="stsrc-event-card__badge" aria-hidden="true">
 							<span class="stsrc-event-card__badge-month"><?php echo esc_html( $month_abbr ); ?></span>
 							<span class="stsrc-event-card__badge-day"><?php echo esc_html( $day_num ); ?></span>
 						</span>
@@ -98,7 +101,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 							<?php endif; ?>
 						</ul>
 						<?php if ( $sign_up_url ) : ?>
-							<span class="stsrc-event-card__cta">Sign Up &rarr;</span>
+							<span class="stsrc-event-card__cta">Sign Up <span aria-hidden="true">&rarr;</span></span>
 						<?php endif; ?>
 					</div>
 				</a>
@@ -212,7 +215,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: #059669;
+		color: #047857;
 	}
 	.stsrc-event-card__badge-day {
 		font-size: 1.15rem;
@@ -261,10 +264,10 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		margin-top: 0.75rem;
 		font-size: 0.825rem;
 		font-weight: 600;
-		color: #059669;
+		color: #047857;
 		transition: color 0.15s ease;
 	}
-	.stsrc-event-card:hover .stsrc-event-card__cta { color: #047857; }
+	.stsrc-event-card:hover .stsrc-event-card__cta { color: #065f46; }
 	.stsrc-events__calendar-wrap {
 		margin-top: 4rem;
 		max-width: 56rem;
@@ -285,12 +288,12 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		padding: 1rem;
 	}
 	#stsrc-events-calendar .fc-toolbar-title { font-size: 1.15rem; font-weight: 600; }
-	#stsrc-events-calendar .fc-button-primary { background-color: #059669; border-color: #059669; }
-	#stsrc-events-calendar .fc-button-primary:hover { background-color: #047857; border-color: #047857; }
+	#stsrc-events-calendar .fc-button-primary { background-color: #047857; border-color: #047857; }
+	#stsrc-events-calendar .fc-button-primary:hover { background-color: #065f46; border-color: #065f46; }
 	#stsrc-events-calendar .fc-button-primary:disabled { background-color: #d1d5db; border-color: #d1d5db; }
 	#stsrc-events-calendar .fc-daygrid-event { border-radius: 0.25rem; padding: 1px 4px; font-size: 0.8rem; }
-	#stsrc-events-calendar .fc-event { background-color: #059669; border-color: #059669; cursor: pointer; }
-	#stsrc-events-calendar .fc-event:hover { background-color: #047857; border-color: #047857; }
+	#stsrc-events-calendar .fc-event { background-color: #047857; border-color: #047857; cursor: pointer; }
+	#stsrc-events-calendar .fc-event:hover { background-color: #065f46; border-color: #065f46; }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js" defer></script>

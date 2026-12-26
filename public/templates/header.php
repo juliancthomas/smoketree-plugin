@@ -113,6 +113,52 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 </head>
 
 <style>
+	/* Accessibility helpers (shared by every public template) */
+	.stsrc-sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.stsrc-skip-link {
+		position: fixed;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 100001;
+		padding: 0.75rem 1.25rem;
+		background: #ffffff;
+		color: #111827;
+		font-weight: 600;
+		border-radius: 4px;
+		transform: translateY(-200%);
+	}
+
+	.stsrc-skip-link:focus {
+		transform: none;
+	}
+
+	/* White + dark ring stays visible on both light and dark sections */
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible,
+	[tabindex="0"]:focus-visible {
+		outline: 2px solid #ffffff;
+		outline-offset: 0;
+		box-shadow: 0 0 0 4px #111827;
+	}
+
+	#stsrc-main:focus {
+		outline: none; /* Skip-link target, not a control */
+	}
+
 	/* WordPress Admin Bar Compatibility */
 	html {
 		margin-top: 0 !important;
@@ -219,7 +265,7 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 	}
 	
 	.stsrc-nav-link:hover {
-		color: #059669;
+		color: #047857;
 	}
 
 	/* Body Padding for Fixed Header — overridden dynamically by JS to account for banner */
@@ -289,13 +335,12 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 		border: none;
 		cursor: pointer;
 		color: inherit;
-		opacity: 0.6;
 		font-size: 0.7rem;
 		text-decoration: underline;
 		padding: 0;
 		white-space: nowrap;
 	}
-	.stsrc-banner-no-show:hover  { opacity: 1; }
+	.stsrc-banner-no-show:hover  { text-decoration: none; }
 	.stsrc-banner-dismiss {
 		display: flex;
 		align-items: center;
@@ -303,10 +348,9 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 		border: none;
 		cursor: pointer;
 		color: inherit;
-		opacity: 0.6;
-		padding: 0.25rem;
+		padding: 0.375rem;
 	}
-	.stsrc-banner-dismiss:hover { opacity: 1; }
+	.stsrc-banner-dismiss:hover { opacity: 0.8; }
 	.stsrc-banner-dismiss svg   { width: 14px; height: 14px; }
 
 	.stsrc-banner--medium .stsrc-banner-dismiss-group        { top: 12px; right: 12px; }
@@ -363,12 +407,14 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 </style>
 
 <body <?php body_class( 'stsrc-site-body' ); ?>>
+<a class="stsrc-skip-link" href="#stsrc-main"><?php esc_html_e( 'Skip to main content', 'smoketree-plugin' ); ?></a>
 <?php wp_body_open(); ?>
 
 <?php if ( $stsrc_banner_active ) : ?>
 <div id="stsrc-banner"
 	class="stsrc-banner stsrc-banner--<?php echo esc_attr( $stsrc_banner['type'] ); ?> stsrc-banner--<?php echo esc_attr( $stsrc_banner['size'] ); ?>"
-	role="alert"
+	role="region"
+	aria-label="<?php echo esc_attr__( 'Announcement', 'smoketree-plugin' ); ?>"
 	<?php if ( $stsrc_banner['dismissible'] ) : ?>data-banner-key="<?php echo esc_attr( $stsrc_banner_key ); ?>" data-resession="<?php echo $stsrc_banner['resession'] ? '1' : '0'; ?>"<?php endif; ?>>
 	<div class="stsrc-banner-content">
 		<span><?php echo esc_html( $stsrc_banner['message'] ); ?></span>
@@ -387,7 +433,7 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 		</div>
 	<?php endif; ?>
 	<?php if ( ! empty( $stsrc_banner['star_text'] ) ) : ?>
-		<div class="stsrc-banner-star" aria-hidden="true" style="background-color:<?php echo esc_attr( $stsrc_banner['star_bg_color'] ); ?>;color:<?php echo esc_attr( $stsrc_banner['star_text_color'] ); ?>;">
+		<div class="stsrc-banner-star" style="background-color:<?php echo esc_attr( $stsrc_banner['star_bg_color'] ); ?>;color:<?php echo esc_attr( $stsrc_banner['star_text_color'] ); ?>;">
 			<?php echo esc_html( $stsrc_banner['star_text'] ); ?>
 		</div>
 	<?php endif; ?>
@@ -403,14 +449,14 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 		</a>
 		
 		<!-- Mobile Menu Toggle -->
-		<button id="stsrc-menu-toggle" class="stsrc-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+		<button id="stsrc-menu-toggle" class="stsrc-menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="stsrc-menu">
 			<svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
 			</svg>
 		</button>
 		
 		<!-- Navigation -->
-		<nav id="stsrc-menu" class="stsrc-nav">
+		<nav id="stsrc-menu" class="stsrc-nav" aria-label="<?php echo esc_attr__( 'Main', 'smoketree-plugin' ); ?>">
 			<?php if ( ! is_front_page() ) : ?>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="stsrc-nav-link"><?php esc_html_e( 'Home', 'smoketree-plugin' ); ?></a>
 			<?php endif; ?>
@@ -437,7 +483,10 @@ if ( '1' === get_option( 'stsrc_banner_enabled', '0' ) ) {
 // Dynamic body padding — accounts for header height including any banner
 function stsrcSyncPadding() {
 	var h = document.querySelector('.stsrc-header');
-	if (h) document.body.style.paddingTop = h.offsetHeight + 'px';
+	if (!h) return;
+	document.body.style.paddingTop = h.offsetHeight + 'px';
+	// Keep focused fields and skip-link targets clear of the fixed header
+	document.documentElement.style.scrollPaddingTop = (h.offsetHeight + 48) + 'px';
 }
 stsrcSyncPadding();
 window.addEventListener('resize', stsrcSyncPadding);
@@ -458,8 +507,13 @@ window.addEventListener('resize', stsrcSyncPadding);
 	}
 
 	function hideBanner() {
+		var hadFocus = banner.contains(document.activeElement);
 		banner.style.display = 'none';
 		stsrcSyncPadding();
+		if (hadFocus) {
+			var home = document.querySelector('.stsrc-logo-link');
+			if (home) home.focus();
+		}
 	}
 
 	var btn = banner.querySelector('.stsrc-banner-dismiss');
@@ -467,6 +521,9 @@ window.addEventListener('resize', stsrcSyncPadding);
 		btn.addEventListener('click', function() {
 			storage.setItem('stsrc_banner_' + key, '1');
 			hideBanner();
+		});
+		banner.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape') btn.click();
 		});
 	}
 
@@ -489,6 +546,15 @@ document.addEventListener('DOMContentLoaded', function() {
 			var isExpanded = menu.classList.contains('active');
 			menuToggle.setAttribute('aria-expanded', isExpanded);
 			stsrcSyncPadding();
+		});
+
+		document.addEventListener('keydown', function(e) {
+			if (e.key !== 'Escape' || !menu.classList.contains('active')) return;
+			var hadFocus = menu.contains(document.activeElement);
+			menu.classList.remove('active');
+			menuToggle.setAttribute('aria-expanded', 'false');
+			stsrcSyncPadding();
+			if (hadFocus) menuToggle.focus();
 		});
 	}
 });

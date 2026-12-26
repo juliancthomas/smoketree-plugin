@@ -66,7 +66,7 @@ $usage_log = array_slice( $usage_log, 0, 10 );
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<div class="stsrc-guest-pass-portal">
+<main id="stsrc-main" tabindex="-1" class="stsrc-guest-pass-portal">
 	<div class="stsrc-container">
 		<div class="stsrc-portal-header">
 			<h1><?php echo esc_html__( 'Guest Pass Portal', 'smoketree-plugin' ); ?></h1>
@@ -75,7 +75,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			</a>
 		</div>
 
-		<div id="stsrc-portal-messages"></div>
+		<div id="stsrc-portal-messages" role="alert"></div>
 
 		<!-- Balance Display -->
 		<div class="stsrc-portal-section stsrc-balance-section">
@@ -98,6 +98,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 				<div class="stsrc-use-pass-section">
 					<p class="stsrc-description"><?php echo esc_html__( 'Scan this page when a guest arrives to use a guest pass.', 'smoketree-plugin' ); ?></p>
 					<div class="stsrc-use-pass-controls">
+						<label for="stsrc-use-guest-pass-qty"><?php echo esc_html__( 'Passes to use', 'smoketree-plugin' ); ?></label>
 						<input type="number" id="stsrc-use-guest-pass-qty" min="1" max="<?php echo esc_attr( $guest_pass_balance ); ?>" value="1" class="stsrc-qty-input">
 						<button type="button" class="stsrc-button stsrc-button-primary stsrc-button-large" id="stsrc-use-guest-pass-btn">
 							<?php echo esc_html__( 'Use Guest Pass', 'smoketree-plugin' ); ?>
@@ -115,11 +116,11 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 					<table class="stsrc-table">
 						<thead>
 							<tr>
-								<th><?php echo esc_html__( 'Date', 'smoketree-plugin' ); ?></th>
-								<th><?php echo esc_html__( 'Type', 'smoketree-plugin' ); ?></th>
-								<th><?php echo esc_html__( 'Quantity', 'smoketree-plugin' ); ?></th>
-								<th><?php echo esc_html__( 'Amount', 'smoketree-plugin' ); ?></th>
-								<th><?php echo esc_html__( 'Status', 'smoketree-plugin' ); ?></th>
+								<th scope="col"><?php echo esc_html__( 'Date', 'smoketree-plugin' ); ?></th>
+								<th scope="col"><?php echo esc_html__( 'Type', 'smoketree-plugin' ); ?></th>
+								<th scope="col"><?php echo esc_html__( 'Quantity', 'smoketree-plugin' ); ?></th>
+								<th scope="col"><?php echo esc_html__( 'Amount', 'smoketree-plugin' ); ?></th>
+								<th scope="col"><?php echo esc_html__( 'Status', 'smoketree-plugin' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -164,16 +165,17 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			</div>
 		<?php endif; ?>
 	</div>
-</div>
+</main>
 
 <!-- Purchase Guest Passes Modal -->
 <div class="stsrc-modal-overlay" id="stsrc-purchase-guest-passes-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-purchase-guest-passes-modal-title">
 		<div class="stsrc-modal-header">
-			<h2><?php echo esc_html__( 'Purchase Guest Passes', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<h2 id="stsrc-purchase-guest-passes-modal-title"><?php echo esc_html__( 'Purchase Guest Passes', 'smoketree-plugin' ); ?></h2>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-purchase-guest-passes-form">
 				<input type="hidden" name="action" value="stsrc_purchase_guest_passes">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_guest_pass_nonce' ) ); ?>">
@@ -223,7 +225,8 @@ jQuery(document).ready(function($) {
 		
 		const $form = $(this);
 		const $submitBtn = $form.find('button[type="submit"]');
-		const $messages = $('#stsrc-portal-messages');
+		// Shown inside the dialog; the page behind it is covered.
+		const $messages = $form.closest('.stsrc-modal').find('.stsrc-modal-messages');
 		
 		$submitBtn.prop('disabled', true).text('<?php echo esc_js( __( 'Processing...', 'smoketree-plugin' ) ); ?>');
 		$messages.html('');
@@ -238,7 +241,7 @@ jQuery(document).ready(function($) {
 						// Redirect to Stripe checkout
 						window.location.href = response.data.checkout_url;
 					} else {
-						$messages.html('<div class="stsrc-notice success"><p>' + response.data.message + '</p></div>');
+						$('#stsrc-portal-messages').html('<div class="stsrc-notice success"><p>' + response.data.message + '</p></div>');
 						$('#stsrc-purchase-guest-passes-modal').removeClass('active');
 						setTimeout(function() {
 							location.reload();

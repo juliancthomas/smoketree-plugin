@@ -125,7 +125,7 @@
 
 .stsrc-transaction-year-selector select {
 	padding: 4px 8px;
-	border: 1px solid #c3c4c7;
+	border: 1px solid #8c8f94;
 	border-radius: 4px;
 	font-size: 14px;
 	background: #fff;
@@ -312,7 +312,7 @@
 	justify-content: space-between;
 }
 
-.stsrc-portal-modal__header h3 {
+.stsrc-portal-modal__header h2 {
 	margin: 0;
 }
 
@@ -499,14 +499,14 @@
 	font-size: 22px;
 	line-height: 1;
 	cursor: pointer;
-	color: #d63638;
+	color: #b32d2e;
 	padding: 0 4px;
 	min-height: 32px;
 	min-width: 32px;
 }
 
 .stsrc-extra-member-slot__remove:hover {
-	color: #b32d2e;
+	color: #8a2424;
 }
 
 .stsrc-button-small {
@@ -579,6 +579,8 @@
 
 /* --- SmartWizard overrides for Smoketree theme --- */
 #stsrc-renewal-wizard.sw {
+	--sw-anchor-active-primary-color: #135e96;
+	--sw-anchor-done-primary-color: #dcfce7;
 	border: none;
 	background: transparent;
 }
@@ -624,7 +626,6 @@
 
 #stsrc-renewal-wizard .nav .nav-link small {
 	font-weight: 400;
-	opacity: 0.8;
 }
 
 #stsrc-renewal-wizard .nav .nav-link.active {
@@ -663,6 +664,11 @@
 	margin-top: 0;
 	margin-bottom: 6px;
 	font-size: 18px;
+}
+
+/* Focused by script on step change to announce it; not a control */
+#stsrc-renewal-wizard .tab-pane > h3:focus {
+	outline: none;
 }
 
 #stsrc-renewal-wizard .tab-pane > .stsrc-description {
@@ -767,7 +773,7 @@
 	gap: 8px;
 }
 
-.stsrc-renewal-card__header h3 {
+.stsrc-renewal-card__header h4 {
 	margin: 0;
 	font-size: 16px;
 }
@@ -955,12 +961,11 @@
 	line-height: 1;
 	color: #991b1b;
 	cursor: pointer;
-	padding: 2px 6px;
-	opacity: 0.6;
+	padding: 2px 8px;
 }
 
 .stsrc-renewal-notice__dismiss:hover {
-	opacity: 1;
+	color: #7f1d1d;
 }
 
 /* --- Member management (Step 2) --- */
@@ -1164,7 +1169,7 @@
 
 .stsrc-new-member-row__field input {
 	padding: 6px 8px;
-	border: 1px solid #c3c4c7;
+	border: 1px solid #8c8f94;
 	border-radius: 4px;
 	font-size: 13px;
 	line-height: 1.4;
@@ -1173,12 +1178,12 @@
 
 .stsrc-new-member-row__field input:focus {
 	border-color: #2271b1;
-	outline: none;
-	box-shadow: 0 0 0 1px #2271b1;
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
 }
 
 .stsrc-new-member-row__field input.stsrc-field-error {
-	border-color: #d63638;
+	border-color: #b32d2e;
 }
 
 .stsrc-new-member-row__remove {
@@ -1192,7 +1197,7 @@
 	border: none;
 	border-radius: 6px;
 	background: transparent;
-	color: #d63638;
+	color: #b32d2e;
 	font-size: 18px;
 	font-weight: 700;
 	cursor: pointer;

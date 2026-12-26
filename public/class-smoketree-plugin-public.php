@@ -243,7 +243,15 @@ class Smoketree_Plugin_Public {
 				$this->plugin_name,
 				plugin_dir_url( __FILE__ ) . 'js/smoketree-plugin-public.js',
 				array( 'jquery' ),
-				$this->version,
+				$this->get_asset_version( 'js/smoketree-plugin-public.js' ),
+				true
+			);
+
+			wp_enqueue_script(
+				$this->plugin_name . '-accessibility',
+				plugin_dir_url( __FILE__ ) . 'js/accessibility.js',
+				array(),
+				$this->get_asset_version( 'js/accessibility.js' ),
 				true
 			);
 
@@ -263,7 +271,7 @@ class Smoketree_Plugin_Public {
 					$this->plugin_name . '-member-portal',
 					plugin_dir_url( __FILE__ ) . 'js/member-portal.js',
 					array( 'jquery', $this->plugin_name, 'smartwizard' ),
-					$this->version,
+					$this->get_asset_version( 'js/member-portal.js' ),
 					true
 				);
 
@@ -271,7 +279,7 @@ class Smoketree_Plugin_Public {
 					$this->plugin_name . '-balance-payment',
 					plugin_dir_url( __FILE__ ) . 'js/balance-payment.js',
 					array( 'jquery' ),
-					$this->version,
+					$this->get_asset_version( 'js/balance-payment.js' ),
 					true
 				);
 

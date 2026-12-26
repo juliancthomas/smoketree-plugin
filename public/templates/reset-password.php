@@ -46,7 +46,7 @@ if ( ! empty( $token ) && ! empty( $email ) ) {
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<div class="stsrc-reset-password-page">
+<main id="stsrc-main" tabindex="-1" class="stsrc-reset-password-page">
 	<div class="stsrc-container">
 		<h1><?php echo esc_html__( 'Reset Password', 'smoketree-plugin' ); ?></h1>
 		
@@ -66,12 +66,12 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 				<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
 				<input type="hidden" name="email" value="<?php echo esc_attr( $email ); ?>">
 				
-				<div id="stsrc-form-messages"></div>
+				<div id="stsrc-form-messages" role="alert"></div>
 
 				<div class="stsrc-form-group">
 					<label for="new_password"><?php echo esc_html__( 'New Password', 'smoketree-plugin' ); ?></label>
-					<input type="password" name="new_password" id="new_password" required minlength="8" autocomplete="new-password">
-					<small><?php echo esc_html__( 'Must be at least 8 characters long.', 'smoketree-plugin' ); ?></small>
+					<input type="password" name="new_password" id="new_password" aria-describedby="stsrc-password-hint" required minlength="8" autocomplete="new-password">
+					<small id="stsrc-password-hint"><?php echo esc_html__( 'Must be at least 8 characters long.', 'smoketree-plugin' ); ?></small>
 				</div>
 
 				<div class="stsrc-form-group">
@@ -102,7 +102,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			</a>
 		</div>
 	</div>
-</div>
+</main>
 
 <script>
 jQuery(document).ready(function($) {

@@ -32,7 +32,7 @@ if ( $current_balance <= 0.01 ) {
 	<div class="stsrc-portal-modal__overlay" data-close="1"></div>
 	<div class="stsrc-portal-modal__content" role="dialog" aria-modal="true" aria-labelledby="stsrc-pay-balance-title">
 		<div class="stsrc-portal-modal__header">
-			<h3 id="stsrc-pay-balance-title"><?php echo esc_html__( 'Pay Outstanding Balance', 'smoketree-plugin' ); ?></h3>
+			<h2 id="stsrc-pay-balance-title"><?php echo esc_html__( 'Pay Outstanding Balance', 'smoketree-plugin' ); ?></h2>
 			<button type="button" class="stsrc-portal-modal__close" data-close="1" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>">×</button>
 		</div>
 
@@ -59,10 +59,11 @@ if ( $current_balance <= 0.01 ) {
 							min="0.01"
 							step="0.01"
 							value="<?php echo esc_attr( number_format( $current_balance, 2, '.', '' ) ); ?>"
+							aria-describedby="stsrc-balance-minimum stsrc-balance-payment-error"
 							required
 						/>
 					</div>
-					<p class="stsrc-description">
+					<p class="stsrc-description" id="stsrc-balance-minimum">
 						<?php
 						printf(
 							/* translators: %s: minimum payment amount */
@@ -71,12 +72,12 @@ if ( $current_balance <= 0.01 ) {
 						);
 						?>
 					</p>
-					<div id="stsrc-balance-payment-error" class="stsrc-pay-balance-error stsrc-hidden"></div>
+					<div id="stsrc-balance-payment-error" role="status" class="stsrc-pay-balance-error stsrc-hidden"></div>
 				</div>
 
 				<div class="stsrc-form-group">
-					<label><?php echo esc_html__( 'Payment Method', 'smoketree-plugin' ); ?></label>
-					<div class="stsrc-pay-balance-methods">
+					<span class="stsrc-group-label" id="stsrc-balance-method-label"><?php echo esc_html__( 'Payment Method', 'smoketree-plugin' ); ?></span>
+					<div class="stsrc-pay-balance-methods" role="radiogroup" aria-labelledby="stsrc-balance-method-label">
 						<label class="stsrc-pay-balance-method stsrc-pay-balance-method--selected">
 							<input type="radio" name="payment_method" value="card" checked />
 							<span class="stsrc-pay-balance-method__label">

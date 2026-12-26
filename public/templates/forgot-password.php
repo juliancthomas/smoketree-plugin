@@ -23,7 +23,7 @@ if ( is_user_logged_in() ) {
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<div class="stsrc-forgot-password-page">
+<main id="stsrc-main" tabindex="-1" class="stsrc-forgot-password-page">
 	<div class="stsrc-container">
 		<h1><?php echo esc_html__( 'Forgot Password', 'smoketree-plugin' ); ?></h1>
 		
@@ -33,7 +33,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			<input type="hidden" name="action" value="stsrc_forgot_password">
 			<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_forgot_password_nonce' ) ); ?>">
 			
-			<div id="stsrc-form-messages"></div>
+			<div id="stsrc-form-messages" role="alert"></div>
 
 			<div class="stsrc-form-group">
 				<label for="email"><?php echo esc_html__( 'Email Address', 'smoketree-plugin' ); ?></label>
@@ -53,7 +53,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 			</div>
 		</form>
 	</div>
-</div>
+</main>
 
 <script>
 jQuery(document).ready(function($) {

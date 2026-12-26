@@ -13,19 +13,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <div class="stsrc-progress-bar" id="stsrc-progress-bar">
-	<div class="stsrc-progress-bar__track">
+	<div class="stsrc-progress-bar__track" id="stsrc-progress-track" role="progressbar" aria-label="<?php echo esc_attr__( 'Registration progress', 'smoketree-plugin' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 		<div class="stsrc-progress-bar__fill" id="stsrc-progress-fill"></div>
 	</div>
 	<span class="stsrc-progress-bar__label" id="stsrc-progress-label">0% complete</span>
 </div>
 
-<div id="stsrc-referral-banner" class="stsrc-referral-banner" style="display:none;"></div>
+<div id="stsrc-referral-banner" role="status" class="stsrc-referral-banner" style="display:none;"></div>
 
 <form id="stsrc-registration-form" class="stsrc-registration-form" method="post">
 	<input type="hidden" name="action" value="stsrc_register_member">
 	<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_registration_nonce' ) ); ?>">
 	
-	<div id="stsrc-form-messages"></div>
+	<div id="stsrc-form-messages" role="alert"></div>
 
 	<?php if ( ! empty( $registration_disabled ) ) : ?>
 		<div class="stsrc-notice error" style="margin-bottom: 24px;">
@@ -129,7 +129,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<!-- Membership Selection -->
 	<div class="stsrc-form-section">
-		<h2><?php echo esc_html__( 'Membership Selection', 'smoketree-plugin' ); ?> <span class="required">*</span></h2>
+		<h2 id="stsrc-membership-heading"><?php echo esc_html__( 'Membership Selection', 'smoketree-plugin' ); ?> <span class="required">*</span></h2>
 
 		<select name="membership_type_id" id="membership_type_id" required style="display:none;">
 			<option value=""><?php echo esc_html__( 'Select a membership type...', 'smoketree-plugin' ); ?></option>
@@ -146,7 +146,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</select>
 
 		<?php if ( ! empty( $membership_types ) ) : ?>
-			<div class="stsrc-membership-cards">
+			<div class="stsrc-membership-cards" role="radiogroup" aria-labelledby="stsrc-membership-heading">
 				<?php foreach ( $membership_types as $type ) : ?>
 					<label class="stsrc-membership-card" data-value="<?php echo esc_attr( $type['membership_type_id'] ); ?>">
 						<input type="radio" name="membership_card_radio" value="<?php echo esc_attr( $type['membership_type_id'] ); ?>" class="stsrc-membership-card__radio">
@@ -167,7 +167,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="stsrc-form-section" id="stsrc-family-members-section" style="display: none;">
 		<h2><?php echo esc_html__( 'Family Members', 'smoketree-plugin' ); ?></h2>
 		<p class="stsrc-description"><?php echo esc_html__( 'Family member slots are based on your selected membership plan.', 'smoketree-plugin' ); ?></p>
-		<p id="stsrc-family-validation-message" class="stsrc-notice error" style="display:none;"></p>
+		<p id="stsrc-family-validation-message" role="alert" class="stsrc-notice error" style="display:none;"></p>
 		
 		<div id="stsrc-family-members-container"></div>
 		<button type="button" class="stsrc-button stsrc-button-secondary" id="stsrc-add-family-member" style="display:none;"><?php echo esc_html__( '+ Add Family Member', 'smoketree-plugin' ); ?></button>
@@ -190,28 +190,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="stsrc-form-group">
 				<label for="password"><?php echo esc_html__( 'Password', 'smoketree-plugin' ); ?> <span class="required">*</span></label>
 				<div class="stsrc-password-wrapper">
-					<input type="password" name="password" id="password" required minlength="8" autocomplete="new-password">
-					<button type="button" class="stsrc-password-toggle" data-target="password" aria-label="<?php echo esc_attr__( 'Toggle password visibility', 'smoketree-plugin' ); ?>">
-						<svg class="stsrc-icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-						<svg class="stsrc-icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+					<input type="password" name="password" id="password" aria-describedby="stsrc-password-hint" required minlength="8" autocomplete="new-password">
+					<button type="button" class="stsrc-password-toggle" data-target="password" aria-label="<?php echo esc_attr__( 'Show password', 'smoketree-plugin' ); ?>">
+						<svg aria-hidden="true" class="stsrc-icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+						<svg aria-hidden="true" class="stsrc-icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
 					</button>
 				</div>
 				<div class="stsrc-password-strength" id="stsrc-password-strength" style="display:none;">
 					<div class="stsrc-password-strength__track">
 						<div class="stsrc-password-strength__fill" id="stsrc-password-strength-fill"></div>
 					</div>
-					<span class="stsrc-password-strength__label" id="stsrc-password-strength-label"></span>
+					<span class="stsrc-password-strength__label" id="stsrc-password-strength-label" role="status"></span>
 				</div>
-				<small><?php echo esc_html__( 'Must be at least 8 characters. Use uppercase, numbers, and symbols for a stronger password.', 'smoketree-plugin' ); ?></small>
+				<small id="stsrc-password-hint"><?php echo esc_html__( 'Must be at least 8 characters. Use uppercase, numbers, and symbols for a stronger password.', 'smoketree-plugin' ); ?></small>
 			</div>
 			
 			<div class="stsrc-form-group">
 				<label for="password_confirm"><?php echo esc_html__( 'Confirm Password', 'smoketree-plugin' ); ?> <span class="required">*</span></label>
 				<div class="stsrc-password-wrapper">
 					<input type="password" name="password_confirm" id="password_confirm" required autocomplete="new-password">
-					<button type="button" class="stsrc-password-toggle" data-target="password_confirm" aria-label="<?php echo esc_attr__( 'Toggle password visibility', 'smoketree-plugin' ); ?>">
-						<svg class="stsrc-icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-						<svg class="stsrc-icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+					<button type="button" class="stsrc-password-toggle" data-target="password_confirm" aria-label="<?php echo esc_attr__( 'Show password', 'smoketree-plugin' ); ?>">
+						<svg aria-hidden="true" class="stsrc-icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+						<svg aria-hidden="true" class="stsrc-icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
 					</button>
 				</div>
 			</div>
@@ -244,8 +244,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		
 		<?php if ( ! empty( $waiver_text ) ) : ?>
 			<div class="stsrc-form-group">
-				<label><?php echo esc_html__( 'Please read the waiver agreement below:', 'smoketree-plugin' ); ?></label>
-				<div class="stsrc-legal-text" tabindex="0"><?php echo wp_kses_post( $waiver_text ); ?></div>
+				<span class="stsrc-group-label"><?php echo esc_html__( 'Please read the waiver agreement below:', 'smoketree-plugin' ); ?></span>
+				<div class="stsrc-legal-text" tabindex="0" role="region" aria-label="<?php echo esc_attr__( 'Waiver agreement', 'smoketree-plugin' ); ?>"><?php echo wp_kses_post( $waiver_text ); ?></div>
 			</div>
 		<?php endif; ?>
 		
@@ -267,8 +267,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<h2><?php echo esc_html__( 'Payment Method', 'smoketree-plugin' ); ?></h2>
 
 		<div class="stsrc-form-group">
-			<label><?php echo esc_html__( 'How would you like to pay?', 'smoketree-plugin' ); ?> <span class="required">*</span></label>
-			<div class="stsrc-pay-balance-methods">
+			<span class="stsrc-group-label" id="stsrc-payment-type-label"><?php echo esc_html__( 'How would you like to pay?', 'smoketree-plugin' ); ?> <span class="required">*</span></span>
+			<div class="stsrc-pay-balance-methods" role="radiogroup" aria-labelledby="stsrc-payment-type-label">
 				<label class="stsrc-pay-balance-method">
 					<input type="radio" name="payment_type" value="card" required>
 					<span class="stsrc-pay-balance-method__label">
@@ -323,8 +323,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		
 		<?php if ( ! empty( $auto_renewal_text ) ) : ?>
 			<div class="stsrc-form-group">
-				<label><?php echo esc_html__( 'Please read the auto-renewal agreement below:', 'smoketree-plugin' ); ?></label>
-				<div class="stsrc-legal-text" tabindex="0"><?php echo wp_kses_post( $auto_renewal_text ); ?></div>
+				<span class="stsrc-group-label"><?php echo esc_html__( 'Please read the auto-renewal agreement below:', 'smoketree-plugin' ); ?></span>
+				<div class="stsrc-legal-text" tabindex="0" role="region" aria-label="<?php echo esc_attr__( 'Auto-renewal agreement', 'smoketree-plugin' ); ?>"><?php echo wp_kses_post( $auto_renewal_text ); ?></div>
 			</div>
 		<?php endif; ?>
 		
@@ -345,19 +345,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="stsrc-discount-field stsrc-form-group" id="promo-code-group">
 			<label for="stsrc_promo_code"><?php echo esc_html__( 'Promo Code', 'smoketree-plugin' ); ?></label>
 			<div class="stsrc-discount-field__controls">
-				<input type="text" name="promo_code" id="stsrc_promo_code" placeholder="<?php echo esc_attr__( 'Enter promo code', 'smoketree-plugin' ); ?>">
-				<button type="button" class="stsrc-button stsrc-button-secondary" id="apply-promo-btn"><?php echo esc_html__( 'Apply', 'smoketree-plugin' ); ?></button>
+				<input type="text" name="promo_code" id="stsrc_promo_code" aria-describedby="promo-feedback" placeholder="<?php echo esc_attr__( 'Enter promo code', 'smoketree-plugin' ); ?>">
+				<button type="button" class="stsrc-button stsrc-button-secondary" id="apply-promo-btn" aria-label="<?php echo esc_attr__( 'Apply promo code', 'smoketree-plugin' ); ?>"><?php echo esc_html__( 'Apply', 'smoketree-plugin' ); ?></button>
 			</div>
-			<div class="stsrc-discount-feedback" id="promo-feedback"></div>
+			<div class="stsrc-discount-feedback" id="promo-feedback" role="status"></div>
 		</div>
 
 		<div class="stsrc-discount-field stsrc-form-group" id="affiliate-code-group">
 			<label for="stsrc_affiliate_code"><?php echo esc_html__( 'Referral Code', 'smoketree-plugin' ); ?></label>
 			<div class="stsrc-discount-field__controls">
-				<input type="text" name="affiliate_code" id="stsrc_affiliate_code" placeholder="<?php echo esc_attr__( 'Enter referral code', 'smoketree-plugin' ); ?>">
-				<button type="button" class="stsrc-button stsrc-button-secondary" id="apply-affiliate-btn"><?php echo esc_html__( 'Apply', 'smoketree-plugin' ); ?></button>
+				<input type="text" name="affiliate_code" id="stsrc_affiliate_code" aria-describedby="affiliate-feedback" placeholder="<?php echo esc_attr__( 'Enter referral code', 'smoketree-plugin' ); ?>">
+				<button type="button" class="stsrc-button stsrc-button-secondary" id="apply-affiliate-btn" aria-label="<?php echo esc_attr__( 'Apply referral code', 'smoketree-plugin' ); ?>"><?php echo esc_html__( 'Apply', 'smoketree-plugin' ); ?></button>
 			</div>
-			<div class="stsrc-discount-feedback" id="affiliate-feedback"></div>
+			<div class="stsrc-discount-feedback" id="affiliate-feedback" role="status"></div>
 		</div>
 
 		<input type="hidden" name="applied_discount_type" id="applied_discount_type" value="">
@@ -554,6 +554,7 @@ jQuery(document).ready(function($) {
 		var $input = $('#' + $btn.data('target'));
 		var isPassword = $input.attr('type') === 'password';
 		$input.attr('type', isPassword ? 'text' : 'password');
+		$btn.attr('aria-label', isPassword ? '<?php echo esc_js( __( 'Hide password', 'smoketree-plugin' ) ); ?>' : '<?php echo esc_js( __( 'Show password', 'smoketree-plugin' ) ); ?>');
 		$btn.find('.stsrc-icon-eye').toggle(!isPassword);
 		$btn.find('.stsrc-icon-eye-off').toggle(isPassword);
 	});
@@ -572,9 +573,9 @@ jQuery(document).ready(function($) {
 	var strengthConfig = [
 		{ label: '', pct: 0, color: '' },
 		{ label: '<?php echo esc_js( __( 'Weak', 'smoketree-plugin' ) ); ?>', pct: 20, color: 'var(--stsrc-error)' },
-		{ label: '<?php echo esc_js( __( 'Fair', 'smoketree-plugin' ) ); ?>', pct: 40, color: '#e67e22' },
-		{ label: '<?php echo esc_js( __( 'Good', 'smoketree-plugin' ) ); ?>', pct: 60, color: 'var(--stsrc-warning)' },
-		{ label: '<?php echo esc_js( __( 'Strong', 'smoketree-plugin' ) ); ?>', pct: 80, color: '#27ae60' },
+		{ label: '<?php echo esc_js( __( 'Fair', 'smoketree-plugin' ) ); ?>', pct: 40, color: '#b45309' },
+		{ label: '<?php echo esc_js( __( 'Good', 'smoketree-plugin' ) ); ?>', pct: 60, color: '#8a6100' },
+		{ label: '<?php echo esc_js( __( 'Strong', 'smoketree-plugin' ) ); ?>', pct: 80, color: '#15803d' },
 		{ label: '<?php echo esc_js( __( 'Very Strong', 'smoketree-plugin' ) ); ?>', pct: 100, color: 'var(--stsrc-success)' }
 	];
 
@@ -630,6 +631,7 @@ jQuery(document).ready(function($) {
 		}
 		var pct = Math.round((filled / total) * 100);
 		$('#stsrc-progress-fill').css('width', pct + '%');
+		$('#stsrc-progress-track').attr('aria-valuenow', pct);
 		$('#stsrc-progress-label').text(pct + '% complete');
 	}
 
@@ -730,7 +732,7 @@ jQuery(document).ready(function($) {
 
 	function buildFamilyMemberSlot(slotNumber, isRequired, canToggle) {
 		const removeButton = canToggle
-			? '<button type="button" class="stsrc-button stsrc-button-danger stsrc-toggle-family-slot" data-slot="' + slotNumber + '">Remove</button>'
+			? '<button type="button" class="stsrc-button stsrc-button-danger stsrc-toggle-family-slot" data-slot="' + slotNumber + '" aria-label="Remove family member ' + slotNumber + '">Remove</button>'
 			: '';
 
 		const requiredAttr = isRequired ? 'required' : '';
@@ -741,17 +743,17 @@ jQuery(document).ready(function($) {
 				<h3>Family Member ${slotNumber}${isRequired ? ' (Required)' : ''}</h3>
 				<div class="stsrc-form-row">
 					<div class="stsrc-form-group">
-						<label>First Name${requiredMark}</label>
-						<input type="text" name="family_members[${slotNumber}][first_name]" ${requiredAttr}>
+						<label for="stsrc-fm-${slotNumber}-first_name">First Name${requiredMark}</label>
+						<input type="text" id="stsrc-fm-${slotNumber}-first_name" name="family_members[${slotNumber}][first_name]" ${requiredAttr}>
 					</div>
 					<div class="stsrc-form-group">
-						<label>Last Name${requiredMark}</label>
-						<input type="text" name="family_members[${slotNumber}][last_name]" ${requiredAttr}>
+						<label for="stsrc-fm-${slotNumber}-last_name">Last Name${requiredMark}</label>
+						<input type="text" id="stsrc-fm-${slotNumber}-last_name" name="family_members[${slotNumber}][last_name]" ${requiredAttr}>
 					</div>
 				</div>
 				<div class="stsrc-form-group">
-					<label>Email (optional)</label>
-					<input type="email" name="family_members[${slotNumber}][email]">
+					<label for="stsrc-fm-${slotNumber}-email">Email (optional)</label>
+					<input type="email" id="stsrc-fm-${slotNumber}-email" name="family_members[${slotNumber}][email]">
 				</div>
 				${removeButton}
 			</div>
@@ -875,6 +877,7 @@ jQuery(document).ready(function($) {
 			var heading = prefix + ' ' + num;
 			if (showFee) heading += ' ($' + extraMemberFee.toFixed(2) + ')';
 			$(this).find('h3').text(heading);
+			$(this).find('.stsrc-remove-extra-member').attr('aria-label', 'Remove extra member ' + num);
 			$(this).find('input').each(function() {
 				var name = $(this).attr('name') || '';
 				var field = name.replace(/.*\]\[/, '').replace(']', '');
@@ -898,11 +901,11 @@ jQuery(document).ready(function($) {
 		if (isRemoved) {
 			$item.removeClass('stsrc-family-member-item--removed');
 			$inputs.prop('disabled', false);
-			$button.text('Remove');
+			$button.text('Remove').attr('aria-label', 'Remove family member ' + $button.data('slot'));
 		} else {
 			$item.addClass('stsrc-family-member-item--removed');
 			$inputs.val('').prop('disabled', true);
-			$button.text('Restore');
+			$button.text('Restore').attr('aria-label', 'Restore family member ' + $button.data('slot'));
 		}
 
 		updateFamilyMemberCount();
@@ -929,22 +932,22 @@ jQuery(document).ready(function($) {
 				<h3>Extra Member ${num} ($${extraMemberFee.toFixed(2)})</h3>
 				<div class="stsrc-form-row">
 					<div class="stsrc-form-group">
-						<label>First Name</label>
-						<input type="text" name="extra_members[${num}][first_name]" required>
+						<label for="stsrc-ex-${extraUid}-first_name">First Name</label>
+						<input type="text" id="stsrc-ex-${extraUid}-first_name" name="extra_members[${num}][first_name]" required>
 					</div>
 					<div class="stsrc-form-group">
-						<label>Last Name</label>
-						<input type="text" name="extra_members[${num}][last_name]" required>
+						<label for="stsrc-ex-${extraUid}-last_name">Last Name</label>
+						<input type="text" id="stsrc-ex-${extraUid}-last_name" name="extra_members[${num}][last_name]" required>
 					</div>
 				</div>
 				<div class="stsrc-form-group">
-					<label>Email (optional)</label>
-					<input type="email" name="extra_members[${num}][email]">
+					<label for="stsrc-ex-${extraUid}-email">Email (optional)</label>
+					<input type="email" id="stsrc-ex-${extraUid}-email" name="extra_members[${num}][email]">
 				</div>
-				<button type="button" class="stsrc-button stsrc-button-danger stsrc-remove-extra-member">Remove</button>
+				<button type="button" class="stsrc-button stsrc-button-danger stsrc-remove-extra-member" aria-label="Remove extra member ${num}">Remove</button>
 			</div>
 		`;
-		$('#stsrc-extra-members-container').append(html);
+		$('#stsrc-extra-members-container').append(html).children().last().find('input').first().trigger('focus');
 		extraMemberCount = currentCount + 1;
 		updateOrderSummary();
 	});
@@ -955,6 +958,7 @@ jQuery(document).ready(function($) {
 		reindexMembers('#stsrc-extra-members-container', 'Extra Member', true);
 		extraMemberCount = $('#stsrc-extra-members-container').children().length;
 		updateOrderSummary();
+		$('#stsrc-add-extra-member').trigger('focus');
 	});
 	
 	// Form submission

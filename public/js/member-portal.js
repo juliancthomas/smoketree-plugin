@@ -32,10 +32,10 @@
 
 			if (isOpen) {
 				$hiddenItems.attr('aria-hidden', 'true').slideUp(180);
-				$button.attr('data-open', '0').text('Show More');
+				$button.attr({ 'data-open': '0', 'aria-expanded': 'false' }).text('Show More');
 			} else {
 				$hiddenItems.attr('aria-hidden', 'false').slideDown(180);
-				$button.attr('data-open', '1').text('Show Less');
+				$button.attr({ 'data-open': '1', 'aria-expanded': 'true' }).text('Show Less');
 			}
 		});
 	}
@@ -111,6 +111,7 @@
 		var extraRowIndex = 0;
 
 		var skipMembersStep = false;
+		var hasNavigated = false;
 
 		// --- SmartWizard initialization ---
 		$wizard.smartWizard({
@@ -161,6 +162,7 @@
 				return false;
 			}
 
+			hasNavigated = true;
 			return true;
 		});
 
@@ -179,10 +181,21 @@
 				requestQuote();
 			}
 
+			markCurrentStep(stepIdx);
+			if (hasNavigated) {
+				// Announce the new step (showStep fires after the slide animation).
+				$wizard.find('.tab-pane').eq(stepIdx).children('h3').trigger('focus');
+			}
+
 			updateToolbarVisibility(stepIdx);
 			stripDoneFromFutureSteps(stepIdx);
 			setTimeout(function() { $wizard.smartWizard('fixHeight'); }, 300);
 		});
+
+		function markCurrentStep(currentIdx) {
+			$wizard.find('.nav .nav-link').removeAttr('aria-current').eq(currentIdx).attr('aria-current', 'step');
+		}
+		markCurrentStep(STEP_PLAN);
 
 		function stripDoneFromFutureSteps(currentIdx) {
 			$wizard.find('.nav .nav-link').each(function(i) {
@@ -244,13 +257,20 @@
 				var $row = $(this);
 				var first = $.trim($row.find('.stsrc-new-member-first').val());
 				var last = $.trim($row.find('.stsrc-new-member-last').val());
-				$row.find('.stsrc-new-member-first').toggleClass('stsrc-field-error', !first);
-				$row.find('.stsrc-new-member-last').toggleClass('stsrc-field-error', !last);
+				setNameError($row.find('.stsrc-new-member-first'), !first);
+				setNameError($row.find('.stsrc-new-member-last'), !last);
 				if (!first || !last) {
 					valid = false;
 				}
 			});
+			$container.find('.stsrc-field-error').first().trigger('focus');
 			return valid;
+		}
+
+		function setNameError($input, hasError) {
+			$input.toggleClass('stsrc-field-error', hasError).attr('aria-invalid', hasError ? 'true' : 'false');
+			$input.siblings('.stsrc-inline-error').prop('hidden', !hasError);
+			$wizard.smartWizard('fixHeight');
 		}
 
 		// --- Helpers ---
@@ -589,20 +609,23 @@
 
 		// --- Add / remove member rows ---
 		function buildNewMemberRow(index, prefix) {
+			var id = 'stsrc-' + prefix + '-' + index;
 			return '<div class="stsrc-new-member-row" data-index="' + index + '">' +
 				'<div class="stsrc-new-member-row__field">' +
-					'<label>First Name *</label>' +
-					'<input type="text" class="stsrc-new-member-first" name="' + prefix + '[' + index + '][first_name]" required>' +
+					'<label for="' + id + '-first">First Name *</label>' +
+					'<input type="text" id="' + id + '-first" aria-describedby="' + id + '-first-error" class="stsrc-new-member-first" name="' + prefix + '[' + index + '][first_name]" required>' +
+					'<span class="stsrc-inline-error" id="' + id + '-first-error" hidden>Enter a first name.</span>' +
 				'</div>' +
 				'<div class="stsrc-new-member-row__field">' +
-					'<label>Last Name *</label>' +
-					'<input type="text" class="stsrc-new-member-last" name="' + prefix + '[' + index + '][last_name]" required>' +
+					'<label for="' + id + '-last">Last Name *</label>' +
+					'<input type="text" id="' + id + '-last" aria-describedby="' + id + '-last-error" class="stsrc-new-member-last" name="' + prefix + '[' + index + '][last_name]" required>' +
+					'<span class="stsrc-inline-error" id="' + id + '-last-error" hidden>Enter a last name.</span>' +
 				'</div>' +
 				'<div class="stsrc-new-member-row__field">' +
-					'<label>Email</label>' +
-					'<input type="email" class="stsrc-new-member-email" name="' + prefix + '[' + index + '][email]">' +
+					'<label for="' + id + '-email">Email</label>' +
+					'<input type="email" id="' + id + '-email" class="stsrc-new-member-email" name="' + prefix + '[' + index + '][email]">' +
 				'</div>' +
-				'<button type="button" class="stsrc-new-member-row__remove" aria-label="Remove">&times;</button>' +
+				'<button type="button" class="stsrc-new-member-row__remove" aria-label="Remove this ' + (prefix === 'new_family_members' ? 'family' : 'extra') + ' member"><span aria-hidden="true">&times;</span></button>' +
 			'</div>';
 		}
 
@@ -614,6 +637,7 @@
 				return;
 			}
 			$newFamilyContainer.append(buildNewMemberRow(familyRowIndex++, 'new_family_members'));
+			$newFamilyContainer.find('.stsrc-new-member-first').last().trigger('focus');
 			updateAddButtons();
 			updateFamilyHint();
 			$wizard.smartWizard('fixHeight');
@@ -625,13 +649,16 @@
 				return;
 			}
 			$newExtrasContainer.append(buildNewMemberRow(extraRowIndex++, 'new_extra_members'));
+			$newExtrasContainer.find('.stsrc-new-member-first').last().trigger('focus');
 			updateAddButtons();
 			$wizard.smartWizard('fixHeight');
 		});
 
 		$form.on('click', '.stsrc-new-member-row__remove', function() {
+			var $addBtn = $(this).closest('.stsrc-renewal-members__group').find('.stsrc-add-member-btn');
 			$(this).closest('.stsrc-new-member-row').remove();
 			updateAddButtons();
+			$addBtn.trigger('focus');
 			updateFamilyHint();
 			$wizard.smartWizard('fixHeight');
 		});

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<main class="stsrc-default-v2">
+<main id="stsrc-main" tabindex="-1" class="stsrc-default-v2">
 	<article class="stsrc-default-v2__content">
 		<?php
 		while ( have_posts() ) :
@@ -92,12 +92,12 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 	}
 
 	.stsrc-default-v2__body a {
-		color: #059669;
+		color: #047857;
 		text-decoration: underline;
 	}
 
 	.stsrc-default-v2__body a:hover {
-		color: #047857;
+		color: #065f46;
 	}
 
 	.stsrc-default-v2__body ul,

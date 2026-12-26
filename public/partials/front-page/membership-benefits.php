@@ -35,24 +35,30 @@ if ( empty( $all_benefits ) ) {
 <section id="member_benefits" class="stsrc-benefits">
 	<div class="stsrc-benefits__inner">
 		<h2 class="stsrc-benefits__title">Membership Benefits</h2>
-		<div class="stsrc-benefits__table-wrap">
+		<div class="stsrc-benefits__table-wrap" tabindex="0" role="region" aria-label="Membership benefits by plan">
 			<table class="stsrc-benefits__table">
 				<thead>
 					<tr>
-						<th>Benefit</th>
+						<th scope="col">Benefit</th>
 						<?php foreach ( $membership_types as $type ) : ?>
-							<th><?php echo esc_html( $type['name'] ); ?></th>
+							<th scope="col"><?php echo esc_html( $type['name'] ); ?></th>
 						<?php endforeach; ?>
 					</tr>
 				</thead>
 				<tbody>
 					<?php foreach ( $all_benefits as $benefit ) : ?>
 						<tr>
-							<td><?php echo esc_html( STSRC_Membership_DB::get_benefit_label( (string) $benefit ) ); ?></td>
+							<th scope="row"><?php echo esc_html( STSRC_Membership_DB::get_benefit_label( (string) $benefit ) ); ?></th>
 							<?php foreach ( $membership_types as $type ) :
 								$type_benefits = is_array( $type['benefits'] ) ? $type['benefits'] : [];
 							?>
-								<td><?php if ( in_array( $benefit, $type_benefits, true ) ) echo '&#10003;'; ?></td>
+								<td>
+									<?php if ( in_array( $benefit, $type_benefits, true ) ) : ?>
+										<span aria-hidden="true">&#10003;</span><span class="stsrc-sr-only">Included</span>
+									<?php else : ?>
+										<span class="stsrc-sr-only">Not included</span>
+									<?php endif; ?>
+								</td>
 							<?php endforeach; ?>
 						</tr>
 					<?php endforeach; ?>

@@ -35,9 +35,10 @@ if ( ! $sponsors->have_posts() ) {
 						<img
 							loading="lazy"
 							src="<?php echo esc_url( $logo ); ?>"
-							alt="<?php the_title(); ?>"
+							alt="<?php echo esc_attr( get_the_title() ); ?>"
 							class="stsrc-sponsors__logo"
 						>
+						<span class="stsrc-sr-only"> (opens in a new tab)</span>
 					</a>
 				</div>
 			<?php endwhile; wp_reset_postdata(); ?>

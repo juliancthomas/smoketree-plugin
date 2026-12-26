@@ -26,8 +26,8 @@ if ( ! have_rows( 'news_and_announcements', 1032 ) ) {
 
 		<?php the_row(); $pdf = get_sub_field( 'pdf_upload' ); ?>
 		<?php if ( $pdf ) : ?>
-			<a href="<?php echo esc_url( $pdf['url'] ); ?>" target="_blank" class="stsrc-newsletter__latest-cta">
-				View Latest Issue (PDF)
+			<a href="<?php echo esc_url( $pdf['url'] ); ?>" target="_blank" rel="noopener" class="stsrc-newsletter__latest-cta">
+				View the Latest Signal Issue (PDF)<span class="stsrc-sr-only"> (opens in a new tab)</span>
 			</a>
 		<?php endif; ?>
 	</div>
@@ -46,8 +46,8 @@ if ( ! have_rows( 'news_and_announcements', 1032 ) ) {
 						<?php $has_more = true; break; ?>
 					<?php endif; ?>
 					<li>
-						<a href="<?php echo esc_url( $pdf['url'] ); ?>" target="_blank">
-							<?php the_sub_field( 'news_title' ); ?>
+						<a href="<?php echo esc_url( $pdf['url'] ); ?>" target="_blank" rel="noopener">
+							<?php the_sub_field( 'news_title' ); ?><span class="stsrc-sr-only"> (PDF, opens in a new tab)</span>
 						</a>
 					</li>
 					<?php $previous_count++; ?>
@@ -56,7 +56,7 @@ if ( ! have_rows( 'news_and_announcements', 1032 ) ) {
 		</ul>
 		<?php if ( $has_more ) : ?>
 			<a href="<?php echo esc_url( get_permalink( 1032 ) ); ?>" class="stsrc-newsletter__see-all">
-				See all issues &rarr;
+				See all newsletter issues <span aria-hidden="true">&rarr;</span>
 			</a>
 		<?php endif; ?>
 	</div>

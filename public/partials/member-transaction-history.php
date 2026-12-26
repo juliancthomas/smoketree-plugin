@@ -124,7 +124,7 @@ $method_label_map = array(
 
 			<?php if ( count( $transactions ) > $visible_count ) : ?>
 				<div class="stsrc-transaction-history__actions">
-					<button type="button" class="stsrc-button stsrc-button-secondary stsrc-transaction-toggle" data-open="0">
+					<button type="button" class="stsrc-button stsrc-button-secondary stsrc-transaction-toggle" data-open="0" aria-expanded="false" aria-controls="stsrc-transaction-list-container">
 						<?php echo esc_html__( 'Show More', 'smoketree-plugin' ); ?>
 					</button>
 				</div>

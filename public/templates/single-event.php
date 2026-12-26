@@ -73,30 +73,31 @@ if ( has_post_thumbnail() ) {
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<main class="stsrc-event-single">
+<main id="stsrc-main" tabindex="-1" class="stsrc-event-single">
 
 	<!-- Hero -->
 	<div class="stsrc-event-single__hero">
 		<?php if ( has_post_thumbnail() ) : ?>
-			<button class="stsrc-event-single__hero-btn" aria-label="<?php echo esc_attr( 'Expand image: ' . get_the_title() ); ?>" onclick="document.getElementById('stsrc-hero-dialog').showModal()">
-				<?php the_post_thumbnail( 'full', array( 'class' => 'stsrc-event-single__hero-img', 'alt' => get_the_title() ) ); ?>
+			<?php $hero_alt = get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true ) ?: get_the_title(); ?>
+			<button type="button" class="stsrc-event-single__hero-btn" aria-label="<?php echo esc_attr( 'Expand image: ' . get_the_title() ); ?>" onclick="document.getElementById('stsrc-hero-dialog').showModal()">
+				<?php the_post_thumbnail( 'full', array( 'class' => 'stsrc-event-single__hero-img', 'alt' => $hero_alt ) ); ?>
 				<span class="stsrc-event-single__hero-expand" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
 				</span>
 			</button>
 
-			<dialog id="stsrc-hero-dialog" class="stsrc-event-single__dialog" onclick="if(event.target===this)this.close()">
-				<button class="stsrc-event-single__dialog-close" onclick="this.closest('dialog').close()" aria-label="Close image">
+			<dialog id="stsrc-hero-dialog" class="stsrc-event-single__dialog" aria-label="<?php echo esc_attr( 'Image: ' . get_the_title() ); ?>" onclick="if(event.target===this)this.close()">
+				<button type="button" class="stsrc-event-single__dialog-close" onclick="this.closest('dialog').close()" aria-label="Close image">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 				</button>
-				<?php the_post_thumbnail( 'full', array( 'class' => 'stsrc-event-single__dialog-img', 'alt' => get_the_title() ) ); ?>
+				<?php the_post_thumbnail( 'full', array( 'class' => 'stsrc-event-single__dialog-img', 'alt' => $hero_alt ) ); ?>
 			</dialog>
 		<?php else : ?>
 			<div class="stsrc-event-single__hero-placeholder"></div>
 		<?php endif; ?>
 
 		<?php if ( $start_ts ) : ?>
-		<span class="stsrc-event-single__badge">
+		<span class="stsrc-event-single__badge" aria-hidden="true">
 			<span class="stsrc-event-single__badge-month"><?php echo esc_html( wp_date( 'M', $start_ts ) ); ?></span>
 			<span class="stsrc-event-single__badge-day"><?php echo esc_html( wp_date( 'j', $start_ts ) ); ?></span>
 		</span>
@@ -144,11 +145,11 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		<div class="stsrc-event-single__actions">
 			<?php if ( $sign_up_url ) : ?>
 				<a href="<?php echo esc_url( $sign_up_url ); ?>" class="stsrc-event-single__cta" target="_blank" rel="noopener noreferrer">
-					Sign Up &rarr;
+					Sign Up <span aria-hidden="true">&rarr;</span><span class="stsrc-sr-only"> (opens in a new tab)</span>
 				</a>
 			<?php endif; ?>
 			<a href="<?php echo esc_url( home_url( '/events/' ) ); ?>" class="stsrc-event-single__back">
-				&larr; Back to Events
+				<span aria-hidden="true">&larr;</span> Back to Events
 			</a>
 		</div>
 
@@ -181,6 +182,15 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		background: none;
 		cursor: zoom-in;
 		position: relative;
+	}
+	.stsrc-event-single__hero-btn:focus-visible {
+		outline: 4px solid #111827;
+		outline-offset: -4px;
+		box-shadow: inset 0 0 0 7px #ffffff;
+	}
+	.stsrc-event-single__hero-btn:focus-visible .stsrc-event-single__hero-img {
+		outline: 3px solid #ffffff;
+		outline-offset: -7px;
 	}
 	.stsrc-event-single__hero-img {
 		width: 100%;
@@ -293,7 +303,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: #059669;
+		color: #047857;
 	}
 	.stsrc-event-single__badge-day {
 		font-size: 1.4rem;
@@ -352,7 +362,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
-		border-left: 3px solid #059669;
+		border-left: 3px solid #047857;
 		padding-left: 1rem;
 	}
 	.stsrc-event-single__meta-item {
@@ -368,7 +378,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		height: 1.1rem;
 		flex-shrink: 0;
 		margin-top: 0.15rem;
-		color: #059669;
+		color: #047857;
 	}
 
 	/* Content */
@@ -392,7 +402,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 	.stsrc-event-single__cta {
 		display: inline-block;
 		padding: 0.625rem 1.5rem;
-		background-color: #059669;
+		background-color: #047857;
 		color: #ffffff;
 		font-weight: 600;
 		font-size: 0.95rem;
@@ -400,7 +410,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 		text-decoration: none;
 		transition: background-color 0.2s ease;
 	}
-	.stsrc-event-single__cta:hover { background-color: #047857; }
+	.stsrc-event-single__cta:hover { background-color: #065f46; }
 	.stsrc-event-single__back {
 		font-size: 0.875rem;
 		color: #6b7280;

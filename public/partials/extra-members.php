@@ -44,10 +44,10 @@ $can_add_more = $slots_available > 0;
 					</div>
 					<div class="stsrc-member-actions">
 						<?php if ( 'paid' === $extra_member['payment_status'] ) : ?>
-							<button type="button" class="stsrc-button stsrc-button-secondary stsrc-edit-extra-member" data-id="<?php echo esc_attr( $extra_member['extra_member_id'] ); ?>">
+							<button type="button" class="stsrc-button stsrc-button-secondary stsrc-edit-extra-member" data-id="<?php echo esc_attr( $extra_member['extra_member_id'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: member name */ __( 'Edit %s', 'smoketree-plugin' ), $extra_member['first_name'] . ' ' . $extra_member['last_name'] ) ); ?>">
 								<?php echo esc_html__( 'Edit', 'smoketree-plugin' ); ?>
 							</button>
-							<button type="button" class="stsrc-button stsrc-button-danger stsrc-delete-extra-member" data-id="<?php echo esc_attr( $extra_member['extra_member_id'] ); ?>">
+							<button type="button" class="stsrc-button stsrc-button-danger stsrc-delete-extra-member" data-id="<?php echo esc_attr( $extra_member['extra_member_id'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: member name */ __( 'Delete %s', 'smoketree-plugin' ), $extra_member['first_name'] . ' ' . $extra_member['last_name'] ) ); ?>">
 								<?php echo esc_html__( 'Delete', 'smoketree-plugin' ); ?>
 							</button>
 						<?php else : ?>
@@ -71,12 +71,13 @@ $can_add_more = $slots_available > 0;
 <!-- Add Extra Members Modal (multi-member with payment) -->
 <?php if ( $can_add_more ) : ?>
 <div class="stsrc-modal-overlay" id="stsrc-add-extra-member-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-add-extra-member-modal-title">
 		<div class="stsrc-modal-header">
-			<h2><?php echo esc_html__( 'Add Extra Members', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<h2 id="stsrc-add-extra-member-modal-title"><?php echo esc_html__( 'Add Extra Members', 'smoketree-plugin' ); ?></h2>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-add-extra-members-form">
 				<input type="hidden" name="action" value="stsrc_add_extra_member">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_extra_member_nonce' ) ); ?>">
@@ -89,17 +90,17 @@ $can_add_more = $slots_available > 0;
 						</div>
 						<div class="stsrc-form-row">
 							<div class="stsrc-form-group">
-								<label><?php echo esc_html__( 'First Name', 'smoketree-plugin' ); ?></label>
-								<input type="text" name="members[0][first_name]" required>
+								<label for="stsrc-em-0-first_name"><?php echo esc_html__( 'First Name', 'smoketree-plugin' ); ?></label>
+								<input type="text" id="stsrc-em-0-first_name" name="members[0][first_name]" required>
 							</div>
 							<div class="stsrc-form-group">
-								<label><?php echo esc_html__( 'Last Name', 'smoketree-plugin' ); ?></label>
-								<input type="text" name="members[0][last_name]" required>
+								<label for="stsrc-em-0-last_name"><?php echo esc_html__( 'Last Name', 'smoketree-plugin' ); ?></label>
+								<input type="text" id="stsrc-em-0-last_name" name="members[0][last_name]" required>
 							</div>
 						</div>
 						<div class="stsrc-form-group">
-							<label><?php echo esc_html__( 'Email (optional)', 'smoketree-plugin' ); ?></label>
-							<input type="email" name="members[0][email]">
+							<label for="stsrc-em-0-email"><?php echo esc_html__( 'Email (optional)', 'smoketree-plugin' ); ?></label>
+							<input type="email" id="stsrc-em-0-email" name="members[0][email]">
 						</div>
 					</div>
 				</div>
@@ -111,8 +112,8 @@ $can_add_more = $slots_available > 0;
 				<?php endif; ?>
 
 				<div class="stsrc-form-group stsrc-mt-md">
-					<label><?php echo esc_html__( 'Payment Method', 'smoketree-plugin' ); ?></label>
-					<div class="stsrc-pay-balance-methods">
+					<span class="stsrc-group-label" id="stsrc-em-payment-label"><?php echo esc_html__( 'Payment Method', 'smoketree-plugin' ); ?></span>
+					<div class="stsrc-pay-balance-methods" role="radiogroup" aria-labelledby="stsrc-em-payment-label">
 						<label class="stsrc-pay-balance-method stsrc-pay-balance-method--selected">
 							<input type="radio" name="payment_method" value="card" checked />
 							<span class="stsrc-pay-balance-method__label">
@@ -148,7 +149,7 @@ $can_add_more = $slots_available > 0;
 					</p>
 				</div>
 
-				<div id="stsrc-extra-member-error" class="stsrc-pay-balance-error stsrc-hidden"></div>
+				<div id="stsrc-extra-member-error" role="alert" class="stsrc-pay-balance-error stsrc-hidden"></div>
 
 				<div class="stsrc-modal-footer">
 					<button type="button" class="stsrc-button stsrc-button-secondary stsrc-modal-close"><?php echo esc_html__( 'Cancel', 'smoketree-plugin' ); ?></button>
@@ -164,12 +165,13 @@ $can_add_more = $slots_available > 0;
 
 <!-- Edit Extra Member Modal (single member, no payment) -->
 <div class="stsrc-modal-overlay" id="stsrc-extra-member-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-extra-member-modal-title">
 		<div class="stsrc-modal-header">
-			<h2><?php echo esc_html__( 'Edit Extra Member', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<h2 id="stsrc-extra-member-modal-title"><?php echo esc_html__( 'Edit Extra Member', 'smoketree-plugin' ); ?></h2>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-extra-member-form">
 				<input type="hidden" name="action" value="stsrc_update_extra_member">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_extra_member_nonce' ) ); ?>">

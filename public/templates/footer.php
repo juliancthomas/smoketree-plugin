@@ -41,8 +41,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="stsrc-footer-column">
 			<h2 class="stsrc-footer-heading"><?php esc_html_e( 'Support', 'smoketree-plugin' ); ?></h2>
 			<ul class="stsrc-footer-list">
-				<li><a href="<?php echo esc_url( home_url( '/wp-content/uploads/2025/03/Privacy-Policy-Smoketree.us_.pdf' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'smoketree-plugin' ); ?></a></li>
-				<li><a href="<?php echo esc_url( home_url( '/wp-content/uploads/2025/03/Terms-of-Service-Smoketree.us_.pdf' ) ); ?>"><?php esc_html_e( 'Terms of Service', 'smoketree-plugin' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/wp-content/uploads/2025/03/Privacy-Policy-Smoketree.us_.pdf' ) ); ?>"><?php esc_html_e( 'Privacy Policy (PDF)', 'smoketree-plugin' ); ?></a></li>
+				<li><a href="<?php echo esc_url( home_url( '/wp-content/uploads/2025/03/Terms-of-Service-Smoketree.us_.pdf' ) ); ?>"><?php esc_html_e( 'Terms of Service (PDF)', 'smoketree-plugin' ); ?></a></li>
+				<?php
+				// Shown once a page with the slug "accessibility" is published (draft: docs/accessibility-statement.html).
+				$stsrc_accessibility_page = get_page_by_path( 'accessibility' );
+				if ( $stsrc_accessibility_page && 'publish' === $stsrc_accessibility_page->post_status ) :
+				?>
+					<li><a href="<?php echo esc_url( get_permalink( $stsrc_accessibility_page ) ); ?>"><?php esc_html_e( 'Accessibility', 'smoketree-plugin' ); ?></a></li>
+				<?php endif; ?>
 			</ul>
 		</div>
 	</div>

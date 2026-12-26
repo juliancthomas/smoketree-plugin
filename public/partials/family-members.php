@@ -61,10 +61,10 @@ $can_add_more = $can_add_family && count( $family_members ) < $family_limit;
 						<?php endif; ?>
 					</div>
 					<div class="stsrc-member-actions">
-						<button type="button" class="stsrc-button stsrc-button-secondary stsrc-edit-family-member" data-id="<?php echo esc_attr( $family_member['family_member_id'] ); ?>">
+						<button type="button" class="stsrc-button stsrc-button-secondary stsrc-edit-family-member" data-id="<?php echo esc_attr( $family_member['family_member_id'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: member name */ __( 'Edit %s', 'smoketree-plugin' ), $family_member['first_name'] . ' ' . $family_member['last_name'] ) ); ?>">
 							<?php echo esc_html__( 'Edit', 'smoketree-plugin' ); ?>
 						</button>
-						<button type="button" class="stsrc-button stsrc-button-danger stsrc-delete-family-member" data-id="<?php echo esc_attr( $family_member['family_member_id'] ); ?>">
+						<button type="button" class="stsrc-button stsrc-button-danger stsrc-delete-family-member" data-id="<?php echo esc_attr( $family_member['family_member_id'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: member name */ __( 'Delete %s', 'smoketree-plugin' ), $family_member['first_name'] . ' ' . $family_member['last_name'] ) ); ?>">
 							<?php echo esc_html__( 'Delete', 'smoketree-plugin' ); ?>
 						</button>
 					</div>
@@ -84,12 +84,13 @@ $can_add_more = $can_add_family && count( $family_members ) < $family_limit;
 
 <!-- Add/Edit Family Member Modal -->
 <div class="stsrc-modal-overlay" id="stsrc-family-member-modal">
-	<div class="stsrc-modal">
+	<div class="stsrc-modal" role="dialog" aria-modal="true" aria-labelledby="stsrc-family-member-modal-title">
 		<div class="stsrc-modal-header">
 			<h2 id="stsrc-family-member-modal-title"><?php echo esc_html__( 'Add Family Member', 'smoketree-plugin' ); ?></h2>
-			<button class="stsrc-modal-close">&times;</button>
+			<button type="button" class="stsrc-modal-close" aria-label="<?php echo esc_attr__( 'Close', 'smoketree-plugin' ); ?>"><span aria-hidden="true">&times;</span></button>
 		</div>
 		<div class="stsrc-modal-body">
+			<div class="stsrc-modal-messages" role="alert"></div>
 			<form id="stsrc-family-member-form">
 				<input type="hidden" name="action" id="stsrc-family-member-action" value="stsrc_add_family_member">
 				<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'stsrc_family_member_nonce' ) ); ?>">

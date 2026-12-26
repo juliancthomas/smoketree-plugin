@@ -54,7 +54,7 @@ $payment_plan_enabled = ! empty( $payment_plan_enabled ) && '0' !== (string) $pa
 require_once plugin_dir_path( __FILE__ ) . 'header.php';
 ?>
 
-<div class="stsrc-registration-page">
+<main id="stsrc-main" tabindex="-1" class="stsrc-registration-page">
 	<div class="stsrc-container">
 		<h1><?php echo esc_html__( 'Become a Member', 'smoketree-plugin' ); ?></h1>
 		
@@ -66,7 +66,7 @@ require_once plugin_dir_path( __FILE__ ) . 'header.php';
 
 		<?php include plugin_dir_path( __FILE__ ) . '../partials/registration-form.php'; ?>
 	</div>
-</div>
+</main>
 
 <?php
 // Load plugin footer
